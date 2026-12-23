@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SalahNow — Privacy Policy</title>
-<meta name="description" content="SalahNow has no internet permission. Nothing you record can leave your phone.">
+<title>SalahNow &mdash; Privacy Policy</title>
+<meta name="description" content="SalahNow has no internet permission. What you record stays on your phone; this page says exactly what can leave it, and when.">
 <style>
   :root {
     --ground: #f4f2ec;
@@ -132,130 +132,131 @@
 <header>
   <p class="eyebrow">SalahNow for Android</p>
   <h1>Privacy Policy</h1>
-  <p class="lede">SalahNow has no internet permission. Nothing you record in it can leave your phone, because the app has no way to send it anywhere.</p>
-  <p class="updated">Version 2.6.2 · Last updated 9 October 2026</p>
+  <p class="lede">SalahNow has no internet permission, no account, no advertising and no analytics. What you record stays on your phone. This page says exactly what can leave it, and that it leaves only when you choose.</p>
+  <p class="updated">Version 2.0 · 23 December 2026</p>
 </header>
 
 <div class="callout">
-  <p><strong>You do not have to take this on trust.</strong> Android requires an app to declare every permission it holds, and Google Play shows that list publicly on the app's store listing. SalahNow does not declare <code>INTERNET</code>. An app without it cannot open a network connection at all — not restricted, not optional, not "only when you allow it". The operating system refuses.</p>
+  <p><strong>The short version.</strong> The app itself cannot send anything: it has no internet permission. Your prayer record, your location and your settings leave your phone only when you act: you save a backup file, you send a problem report, you share something, or you copy this phone to a new one with Android's phone-to-phone transfer. We receive something only when you email us a problem report.</p>
 </div>
 
-<h2>What SalahNow collects</h2>
+<h2>1. Who we are</h2>
 
-<p><strong>Nothing.</strong> There is no account, no sign-in, no analytics, no advertising identifier, and no crash reporting service. The developer operates no servers and receives no data from this app, because none can be sent.</p>
+<p>SalahNow is provided by Valeed Ummer Parachikkottil, an individual trading as Valeed Labs (not a registered company), in Kozhikode, Kerala, India. For anything in this policy write to <a href="mailto:salahnowapp@gmail.com">salahnowapp@gmail.com</a>.</p>
 
-<p>That last one is worth being precise about, because the app now <em>writes down</em> its own errors. If something inside SalahNow fails, it saves the error and where it happened to a single file on your phone, and offers it to you the next time you open <em>Settings &rarr; Report a problem</em>. It is not sent anywhere and there is no crash reporting service receiving it &mdash; it sits on your device until you open a report carrying it in your email app, share it or copy it, until you use <em>Erase everything</em>, or until you uninstall the app.</p>
+<p>Questions, complaints and requests about your information: <a href="mailto:salahnowapp@gmail.com">salahnowapp@gmail.com</a>, addressed to Valeed Labs.</p>
 
-<p>SalahNow does use open-source components for things like notifications and sharing. None of them can transmit anything, for the same reason the app cannot: the app holds no internet permission, so Android will not let any code inside it open a network connection. Every one is listed under <em>Settings → About → Open-source licences</em>.</p>
+<h2>2. No internet permission</h2>
 
-<p>Location is the one part that is not the app's own code. On phones with Google Play services, the position itself is worked out by Google's location provider, the same one other apps on the phone use; how it does that (for example, whether it may use nearby Wi-Fi) is set in your phone's location settings, not by SalahNow. The app receives the coordinates and nothing more, and sends nothing back.</p>
+<p>The app does not hold Android's internet permission, so it cannot make a network request. There is no account to sign in to, no advertising, no analytics, no crash-reporting service and no purchases, and the app does not create an identifier for you or your phone.</p>
 
-<h2>What the app stores on your phone</h2>
+<p>A test in the project fails if the internet permission is added to the app.</p>
 
-<p>All of this stays in the app's private storage on your device, and is deleted when you uninstall the app:</p>
+<h2>3. What stays on your phone</h2>
 
-<ul>
-  <li>Which prayers you have marked, and when you marked them</li>
-  <li>Voluntary prayers you have recorded</li>
-  <li>Any exempt periods you have entered</li>
-  <li>Your location — coordinates and the place name shown on screen</li>
-  <li>Your settings: calculation method, Asr rule, theme, language, notification preferences (which prayers alert, sound or vibration only, and the daily Quran reminder), where you last stopped reading in the Quran, your Quran bookmarks, and the tasbih count</li>
-  <li>A copy of your prayer times for the next 22 days, written for the home-screen widgets, the quick-settings tile and the optional always-visible notification, so they can show the next prayer and a countdown without opening the app</li>
-  <li>The most recent error the app hit, if one has happened &mdash; the message and the code path, capped in length, replaced each time and never more than one</li>
-</ul>
-
-<h2>Location</h2>
-
-<p>SalahNow asks for <strong>precise location</strong>. Prayer times depend on where you are, and the Qibla is a bearing from your position to the Kaaba — both are arithmetic, and both are done on your phone.</p>
-
-<p>Precise location is requested rather than approximate for one reason: Android deliberately blurs approximate location to an area of one to three kilometres, which is not enough to name the district you are in. Because the app has no internet permission, that precision has nowhere to go. It is used on the device and stored on the device.</p>
-
-<p><strong>Place names come from a database inside the app.</strong> Earlier versions of SalahNow sent your coordinates to an online service to turn them into a name like "Jeddah". Version 2.0 does not. It ships an offline extract of the GeoNames database, so naming where you are no longer involves telling anyone where you are.</p>
-
-<p>You can decline location entirely and choose a city by hand instead. The app works the same way afterwards.</p>
-
-<h2>Notifications</h2>
-
-<p>Prayer notifications are scheduled by your phone from times calculated on your phone. Nothing is delivered from a server, and no push service is involved. If you turn notifications off, nothing is scheduled.</p>
-
-<p>The daily Quran reminder, added in version 2.4, is the same kind of notification: scheduled on the phone after Maghrib, and it opens the reader where you left off. You can turn it off, or change which prayers alert, in Settings.</p>
-
-<p><strong>The home-screen widgets</strong> read the copy of your prayer times that the app keeps in its own storage. They show the next prayer, a countdown and today's times, and nothing else; they hold no permission of their own and send nothing.</p>
-
-<p>To match your phone, the widgets also look at three settings on the phone itself each time they redraw: whether Android describes your wallpaper as light or dark, whether high-contrast text is switched on, and, on Nothing phones, which icon pack is chosen. None of the three needs a permission, and the app does not keep or send any of them. On Nothing phones the icon pack's name is also written to Android's own system log, which stays on the phone and which other apps cannot read.</p>
-
-<h2>Android's own backup is switched off</h2>
-
-<p>By default, Android copies an app's data to the user's Google Drive automatically. SalahNow <strong>turns this off</strong>.</p>
-
-<p>This is worth stating plainly, because it is the one way your records could have left the phone without the app being involved at all: Android reads an app's files directly, and does not need the app's permission to do it. Having no internet permission would not have stopped it.</p>
-
-<p>So automatic backup and device-to-device transfer are both disabled, at every Android version. The cost is real and deliberate: <strong>moving to a new phone will not carry your history across by itself.</strong> The backup file below is the way to move it — and it is the only transfer you can actually see.</p>
-
-<h2>Backups</h2>
-
-<p>SalahNow has no cloud backup, so a file you keep is the only way your history survives a lost phone. When you tap <em>Save a backup</em>, the app writes a file and hands it to Android's share sheet, and <strong>you</strong> choose where it goes — a messaging app, your own cloud drive, or your device's storage.</p>
-
-<p>The file holds everything needed to bring your record back: every prayer you have marked and when, voluntary prayers, exempt periods, your Quran bookmarks, your location and your settings. The copy the app writes in order to share it is deleted once the share sheet has taken it, and any left behind are deleted by <em>Erase everything</em>.</p>
-
-<p>Anything that happens to that file after you choose a destination is governed by whichever app or service you sent it to, not by this policy. The developer never receives it.</p>
-
-<h2>Sharing a verse</h2>
-
-<p>The Quran reader can copy or share a verse. That sends the Arabic text — the same text bundled inside the app, with its reference and its source — to whichever app you pick from the share sheet. <strong>It carries none of your records</strong>: not your prayer history, not your location, not your reading position.</p>
-
-<p>As with a backup, nothing moves until you choose a destination, and what happens after that is governed by the app you chose.</p>
-
-<h2>Links out of the app</h2>
-
-<p>A few screens show web addresses — the sources and licences of the Quran text, the English translation of two verses, the place names, the typefaces and the prayer-time calculation, and these terms. Tapping one <strong>copies it to your clipboard</strong>; the app does not open a browser for you. What you then do with the address is entirely yours, and those sites have their own privacy practices.</p>
-<h2>Reporting a problem</h2>
-<p>Settings &rarr; Report a problem writes a description of this app and this phone — the version, whether alerts are permitted, how many are armed, which calculation method is set — and shows it to you in full. Nothing is sent unless you press send, and it is <strong>your email app that sends it</strong>, not SalahNow. The app has no internet permission and gains none from this; it hands the text to Android, and Android opens whichever mail app you use.</p>
-<p>If the app has recorded an error since you last looked, that text is included too, and you can read it in the same preview as everything else.</p>
-
-<p>The report deliberately leaves out anything that would identify you. It carries no prayer history — only how many records exist — nothing you have read, and no account, because there is no account. Your city and your coordinates are excluded unless you switch them on, and even then the position is rounded to roughly eleven kilometres. The time zone is always included (for example, Asia/Riyadh), because many prayer-time problems are time-zone problems; time zones are named after a large city in the region. You can read every word before it goes.</p>
-
-<h2>Permissions, and why each one exists</h2>
+<p>Everything below is kept in the app's private storage on your phone, until you erase it or uninstall the app.</p>
 
 <div class="table-scroll">
 <table>
-  <thead>
-    <tr><th>Permission</th><th>Why it is needed</th></tr>
-  </thead>
   <tbody>
-    <tr><td>Precise location</td><td>Calculating prayer times and the Qibla bearing, and naming your area from the bundled database</td></tr>
-    <tr><td>Notifications</td><td>Alerting you at prayer times</td></tr>
-    <tr><td>Exact alarms</td><td>Delivering those alerts at the right minute rather than whenever Android next batches them</td></tr>
-    <tr><td>Run at startup</td><td>Rescheduling your prayer alerts after the phone restarts, so they do not silently stop</td></tr>
-    <tr><td>Vibrate</td><td>Vibrating for a prayer alert, including when you choose vibration only. Alerts use your phone's own notification sound and vibration setting — never a sound of ours</td></tr>
+    <tr><td>Prayer record</td><td>Each prayer you mark, with its date, whether you prayed it, whether in congregation (if you turn that on), whether it was a make-up prayer, and when you marked it.</td></tr>
+    <tr><td>Voluntary prayers and fasts</td><td>The voluntary prayers and fasts you mark, with their dates.</td></tr>
+    <tr><td>Exempt periods</td><td>The dates you leave out of your record, and the prayer each starts and ends at. The app does not record why: it may be illness, menstruation or anything else. Because this may reveal private health information, it is never sent anywhere except inside a backup file or a phone-to-phone transfer that you start. A problem report carries only how many periods there are.</td></tr>
+    <tr><td>Quran</td><td>Your bookmarks (surah and verse, with a note if one was saved), your reading place, and your khatam plan (start date, target date, pages a day and current page).</td></tr>
+    <tr><td>Learn</td><td>Narrations you save, what you mark as read or done, your place in each topic, and your recent searches.</td></tr>
+    <tr><td>Location</td><td>Your latitude and longitude, the place name, its time zone, whether you picked the city by hand or the phone found it, and when it was found. This is precise location unless you allow only approximate.</td></tr>
+    <tr><td>Settings</td><td>Your calculation method, Asr rule, adjustments, alert and reminder choices, theme, language, text size, week start, Hijri and Ramadan settings, tasbih count, and similar choices.</td></tr>
+    <tr><td>Prayer times</td><td>The prayer times for the coming days, calculated by the app and kept so that alerts, the widget, the quick-settings tile and the ongoing notification can show them.</td></tr>
+    <tr><td>Last error</td><td>If the app meets an error it writes the last one (its message and where it happened, at most 1,800 characters) to a small file on the phone. It is added to any problem report, where you read it before sending. Once a report is handed to your mail app, share sheet or clipboard, the app forgets it.</td></tr>
+    <tr><td>Zakat</td><td>What you type into the Zakat calculator is never saved. It exists only while the screen is open.</td></tr>
   </tbody>
 </table>
 </div>
 
-<p>There is no internet permission, no advertising ID permission, and no access to contacts, photos, files, the microphone or the camera.</p>
+<p>The app does not ask for your name, email address, phone number, contacts, photos, camera, microphone or advertising identifier.</p>
 
-<h2>Children</h2>
+<h2>4. Location</h2>
 
-<p>SalahNow is suitable for all ages and collects no personal information from anyone, including children.</p>
+<p>The app asks for your location to work out prayer times, the Qibla direction and the name of the place you are in. It asks for precise location so that it can name your neighbourhood and not only your city. If you allow only approximate location the app still works, and may name your city rather than your neighbourhood. You can also choose a city by hand.</p>
 
-<h2>Deleting your data</h2>
+<p>It asks for one position at a time, only while the app is open: when you tap to use your location, and when the app opens or returns to the screen if you have already allowed it. It never asks for location in the background and runs no location service.</p>
 
-<p>Two ways, both immediate and both entirely on your device:</p>
+<p>Your phone works out the position itself, from GPS, the network provider or the phone's combined (fused) provider. On many phones the network provider is run by Google or the phone maker and may use Wi-Fi and mobile-network information under your phone's own settings. That is the phone's own processing: SalahNow does not see it and cannot control it.</p>
 
-<ul>
-  <li><strong>Settings → Backup &amp; restore → Erase everything</strong> deletes every prayer you have recorded, along with voluntary prayers, exempt periods, Quran bookmarks, the reading position, the tasbih count, any backup copy the app still holds, and the last recorded error.</li>
-  <li><strong>Uninstalling the app</strong> removes all of it, including your settings and location.</li>
-</ul>
+<p>Place names come from a database inside the app, so naming where you are does not tell anyone where you are.</p>
 
-<p>There is no server to write to and no account to close, so there is nothing to request from the developer.</p>
+<h2>5. What can leave your phone, and when</h2>
 
-<h2>Changes to this policy</h2>
+<p>Each of these starts with something you do, and each goes where you point it.</p>
 
-<p>If a future version of SalahNow ever needs network access, this policy will be updated before that version is published, and the change will be visible in the app's permission list on Google Play.</p>
+<div class="table-scroll">
+<table>
+  <tbody>
+    <tr><td>Save a backup</td><td>Settings, Backup &amp; restore. The app writes one file and opens Android's share sheet; you choose where it goes (files, a cloud drive, a messaging app). The file holds your prayer record, voluntary prayers and fasts, exempt periods, bookmarks (without notes), your khatam plan, Learn marks (saved narrations, read ticks and reading places, but not recent searches or today's counts), your place and its coordinates and time zone, and your settings. It is plain readable text and is not encrypted: keep it somewhere private.</td></tr>
+    <tr><td>Report a problem</td><td>Settings, Report a problem. The app writes the report on screen so that you can read every word, then opens your mail app with the message already addressed to <a href="mailto:salahnowapp@gmail.com">salahnowapp@gmail.com</a>. Nothing is sent until you press send in your mail app. If you have no mail app you can share the text or copy it instead.</td></tr>
+    <tr><td>Share</td><td>Sharing a verse, a lesson passage, the daily card or SalahNow's Google Play address hands that text or picture to the app you choose. Shared verses carry their attribution lines.</td></tr>
+    <tr><td>Rate SalahNow</td><td>Opens SalahNow's page in the Google Play app. The app sends nothing from your record. What you do in Google Play is covered by Google's own policies. If Google Play is not on the phone, the address is copied instead.</td></tr>
+    <tr><td>Copying</td><td>Copying a verse, narration, reference or web address puts it on your phone's clipboard.</td></tr>
+    <tr><td>Phone-to-phone transfer</td><td>See section 6.</td></tr>
+  </tbody>
+</table>
+</div>
 
-<h2>Contact</h2>
+<p>What a problem report contains: what you wrote; the app version and the software build string; your phone's make and model and Android version; the state of location (not the place); your calculation settings; whether notifications and exact alarms are allowed, whether battery optimisation is off, how many alerts are scheduled and when they were last set, and the line for the background top-up's last run; the compass state and its field-strength readings; the Quran typeface, text size and whether a reading place exists; only counts for prayers recorded, exempt periods and bookmarks, and the date tracking began; your theme; the last error; and the date and time of the report. If you switch on "Include roughly where I am" it also holds the place name, the time zone and your position rounded to one decimal place (about 11 km). That switch is off until you turn it on.</p>
 
-<p>Questions about this policy: <a href="mailto:salahnowapp@gmail.com">salahnowapp@gmail.com</a></p>
+<p>A report never contains which prayers you prayed, what you read, or which verses you saved.</p>
+
+<h2>6. Android backup and phone-to-phone transfer</h2>
+
+<p>SalahNow switches off Android's cloud backup for the app: through that route nothing about SalahNow goes to Google Drive or any cloud account.</p>
+
+<p>The one exception is deliberate. When you set up a new Android phone from this one using Android's device-to-device transfer, SalahNow asks Android to copy a single thing: the app's database (its file and SQLite's write-ahead journal). That file holds the stored items listed in section 3: your prayer record, voluntary prayers and fasts, exempt periods, bookmarks and their notes, Learn marks, khatam plan, saved location and settings, and the stored prayer times. It does not carry the alarm schedule, the widget and tile data, the place-name cache, or the last-error file; the new phone rebuilds what it needs.</p>
+
+<p>On Android 7 and 8 this transfer is switched off, and nothing is copied. How the copy travels between the two phones is done by Android and by your phone maker's set-up tool, not by SalahNow, and is covered by their own policies.</p>
+
+<h2>7. What we receive</h2>
+
+<p>We receive only what you email to us: a problem report, and your email address because the message comes from your mail account. We read it to understand and fix the problem and to reply. We do not sell it, share it, or add it to any list. Email is hosted by Google (Gmail) and by your own mail provider.</p>
+
+<p>We delete a problem report once the problem is fixed or answered, and earlier if you ask.</p>
+
+<h2>8. What is shown outside the app</h2>
+
+<p>If you add a home-screen widget, use the quick-settings tile or switch on the ongoing notification, the next prayer, its countdown, the day's times and the Hijri date appear outside the app. The ongoing notification is shown on the lock screen. Anyone who can see your phone's screen can see them. All of these are optional.</p>
+
+<h2>9. Permissions, and why each one exists</h2>
+
+<div class="table-scroll">
+<table>
+  <tbody>
+    <tr><td>Location (precise and approximate)</td><td>Prayer times, the Qibla and the place name. Asked once, in one dialog. Used only while the app is open.</td></tr>
+    <tr><td>Notifications</td><td>Prayer alerts and the reminders you switch on.</td></tr>
+    <tr><td>Exact alarms</td><td>So that alerts arrive at the minute. If you refuse, alerts are still scheduled but may arrive late.</td></tr>
+    <tr><td>Run at start-up</td><td>To set your alerts again after the phone restarts.</td></tr>
+    <tr><td>Vibration</td><td>To vibrate with an alert.</td></tr>
+  </tbody>
+</table>
+</div>
+
+<p>The app does not request internet, background location, contacts, storage, camera, microphone or advertising-identifier permissions.</p>
+
+<h2>10. Children</h2>
+
+<p>SalahNow is for everyone. It does not ask anyone's age, holds no account, and the app itself collects nothing. The only way information about a person could reach us is a problem report; a child should ask a parent or guardian before sending one.</p>
+
+<h2>11. Your choices and how to use them</h2>
+
+<p>Everything the app holds is on your phone and under your control. To remove your records, use Settings, Backup &amp; restore, Erase everything: it deletes your prayers, voluntary prayers, fasts, exempt periods, bookmarks, reading place, tasbih count and Learn marks, and keeps your location and settings. Uninstalling the app removes all of its data from the phone.</p>
+
+<p>To see, correct or delete what we hold, which is only emails you sent us, write to <a href="mailto:salahnowapp@gmail.com">salahnowapp@gmail.com</a>.</p>
+
+<h2>12. Changes</h2>
+
+<p>The version and date at the top show which text is current. If a future version adds network access, or hands more to another app, this policy will say so before that version is released.</p>
+
+<h2>13. This website</h2>
+
+<p>This policy and the Terms are plain pages with no scripts, cookies, forms or analytics of ours. They are hosted on GitHub Pages; GitHub, as host, may log visits under its own privacy statement.</p>
 
 <footer>
     <div class="lang">
@@ -263,8 +264,7 @@
       <span aria-hidden="true">·</span>
       <a href="ar/privacy.html" lang="ar" hreflang="ar">العربية</a>
     </div>
-  <p>SalahNow · com.valeedlabs.salahnow · © 2026 Valeed Labs</p>
-  <p><a href="terms.html">Terms of Use</a></p>
+  <p>SalahNow &middot; Valeed Labs &middot; <a href="index.html">Home</a> &middot; <a href="terms.html">Terms of Use</a> &middot; <a href="contact.html">Contact</a></p>
 </footer>
 
 </main>
