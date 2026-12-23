@@ -183,7 +183,7 @@ def home(lang):
     ld = ('{\n  "@context": "https://schema.org",\n  "@type": "MobileApplication",\n'
           f'  "name": "{ST.NAME}",\n  "operatingSystem": "Android",\n  "applicationCategory": "LifestyleApplication",\n'
           f'  "description": "{t["desc"] if not ar else t["desc"]}",\n  "url": "{canon}",\n  "image": "{card}",\n'
-          '  "author": {\n    "@type": "Person",\n    "name": "Valeed Ummer Parachikkottil"\n  }\n}')
+          '  "author": {\n    "@type": "Organization",\n    "name": "Valeed Labs"\n  }\n}')
     h.append(f'<script type="application/ld+json">\n{ld}\n</script>')
     toc = ['<nav class="contents" aria-labelledby="h-contents">', OPENER,
            f'<h2 id="h-contents">{esc(t["contents"])}</h2>', '<ol>']
