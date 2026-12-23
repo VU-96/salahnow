@@ -3,159 +3,49 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Salah Now — تواصل</title>
-<meta name="description" content="تواصل مع الفريق وراء Salah Now. لسؤال، أو أمر يخصّ الخصوصية، أو أي شيء عن التطبيق — يقرأ كلَّ رسالة إنسان.">
-<meta name="theme-color" content="#0A0C0B">
+<title>SalahNow: تواصل</title>
+<meta name="description" content="تواصل بشأن SalahNow: سؤال، أو مسألة تخص الخصوصية، أو أي شيء عن التطبيق.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F2F2F7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0B1626" media="(prefers-color-scheme: dark)">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
 <link rel="icon" type="image/png" sizes="512x512" href="../logo.png">
 <link rel="apple-touch-icon" href="../logo.png">
-<style>
-  :root{
-    --bg:#0A0C0B;--smoke:#101412;--surface:#161B18;
-    --text:#F4F0E7;--soft:#D8E0D6;--muted:#9DABA1;--faint:#758278;
-    --gold:#D6BC80;--sage:#A7C3A5;
-    --line:rgba(255,255,255,.07);--line-strong:rgba(255,255,255,.13);
-    --font:-apple-system,"Segoe UI",Roboto,Inter,Helvetica,Arial,sans-serif;
-  }
-  *{box-sizing:border-box;}
-  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;}
-  body{margin:0;background:var(--bg);color:var(--text);
-    font-family:var(--font);line-height:1.7;font-size:16.5px;-webkit-font-smoothing:antialiased;
-    min-height:100vh;display:flex;flex-direction:column;}
-  .topnav{max-width:620px;width:100%;margin:0 auto;padding:30px 24px 0;}
-  .topnav a{color:var(--muted);font-size:14px;text-decoration:none;}
-  .topnav a:hover{color:var(--gold);}
-  a:focus-visible,.email:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:8px;}
-  main{flex:1;display:flex;align-items:center;justify-content:center;padding:48px 24px;}
-  .card{max-width:560px;text-align:center;}
-  .mark{width:84px;height:84px;border-radius:22px;display:block;margin:0 auto 28px;
-    box-shadow:0 18px 48px rgba(0,0,0,.55);}
-  .eyebrow{color:var(--muted);font-size:12px;font-weight:600;
-    letter-spacing:.22em;text-transform:uppercase;margin:0 0 16px;}
-  h1{font-size:32px;font-weight:500;letter-spacing:-.02em;line-height:1.15;margin:0 0 16px;}
-  .intro{color:var(--muted);font-size:17px;margin:0 auto 34px;max-width:46ch;}
-  .email{
-    display:inline-flex;align-items:center;gap:11px;
-    min-height:54px;padding:0 26px;
-    border:1px solid var(--line-strong);border-radius:999px;
-    background:var(--smoke);color:var(--text);
-    font-size:16px;font-weight:500;text-decoration:none;
-    transition:border-color .2s ease,background-color .2s ease;
-  }
-  .email:hover{border-color:var(--gold);background:var(--surface);}
-  .email .dot{width:8px;height:8px;border-radius:50%;background:var(--gold);
-    flex:0 0 auto;box-shadow:0 0 0 4px rgba(214,188,128,.14);}
-  .note{
-    margin:38px auto 0;max-width:44ch;
-    color:var(--faint);font-size:14.5px;line-height:1.65;
-    padding-top:26px;border-top:1px solid var(--line);
-  }
-  .note a{color:var(--soft);text-decoration:none;border-bottom:1px solid rgba(214,188,128,.3);}
-  .note a:hover{color:var(--gold);}
-  footer{border-top:1px solid var(--line);padding:30px 24px 44px;
-    text-align:center;color:var(--muted);font-size:13.5px;}
-  footer .links{display:flex;justify-content:center;gap:26px;margin-bottom:14px;}
-  footer a{color:var(--soft);text-decoration:none;}
-  footer a:hover{color:var(--gold);}
-  footer .copy{opacity:.8;font-size:13px;}
-  @media (prefers-reduced-motion:reduce){.email{transition:none;}}
-  @media (max-width:520px){h1{font-size:27px;}.intro{font-size:16px;}}
-
-  /* Language switch. One control, in the footer, on every page.
-     `lang` on the anchor is what tells a screen reader to pronounce the
-     other language's name in that language — without it "العربية" is read
-     out by an English voice. `hreflang` says the same thing to a crawler. */
-  .lang{
-    display:flex;gap:14px;justify-content:center;align-items:center;
-    margin:0 0 14px;font-size:14.5px;
-  }
-  .lang a{color:var(--muted);text-decoration:none;border-bottom:1px solid transparent;}
-  .lang a:hover,.lang a:focus{color:var(--ink);border-bottom-color:var(--accent);}
-  .lang [aria-current="true"]{color:var(--ink);border-bottom-color:var(--accent);}
-  .lang span{opacity:.45;}
-
-  /* ---------------------------------------------------------------------
-     Arabic typography.
-
-     The layout mirrors; the type does not simply come with it. Three things
-     the shared rules get wrong once the script changes, each seen on the
-     rendered page rather than reasoned about:
-
-       * The face. The stack above names Latin faces only, so a browser fell
-         through to its DEFAULT SERIF for Arabic — the English page in a sans,
-         the Arabic page in a serif, which is exactly the "translated, not
-         designed" tell this release exists to avoid. Fallback is per glyph,
-         so the Latin faces stay first and the wordmark is untouched.
-       * The tracking. Negative letter-spacing tightens Latin headlines
-         handsomely and does nothing good to a joined script. The app made the
-         same correction in `arabic_type.dart`.
-       * The measure and the leading. Arabic sets shorter for the same word
-         count and carries taller ascenders and lower descenders, so 60ch is
-         too wide a line and 1.7 too tight a body.
-     --------------------------------------------------------------------- */
-  :root{
-    --font:-apple-system,"Segoe UI",Roboto,Inter,"SF Arabic","Geeza Pro",
-      "Segoe UI Arabic","Noto Naskh Arabic","Noto Sans Arabic",Tahoma,
-      Helvetica,Arial,sans-serif;
-    --prose:52ch;
-  }
-  body{line-height:1.85;}
-  h1,h2,h3,.lead,.absence h3,.card h3,.narrative .lead{letter-spacing:normal;}
-  h1{line-height:1.25;}
-  h2{line-height:1.35;}
-
-  /* Skip link and reduced motion, matching index.html. These pages had
-     neither: a keyboard user had to tab the whole header on every legal
-     page, and there was no landmark to skip TO. */
-  .skip{
-    position:absolute;inset-inline-start:-9999px;top:0;
-    background:#0f1512;color:#FCDE99;
-    padding:12px 18px;border:1px solid rgba(255,255,255,.13);
-    border-radius:10px;z-index:20;
-  }
-  .skip:focus{inset-inline-start:16px;top:16px;}
-  @media (prefers-reduced-motion: reduce){
-    *,*::before,*::after{
-      animation-duration:.01ms !important;animation-iteration-count:1 !important;
-      transition-duration:.01ms !important;scroll-behavior:auto !important;
-    }
-  }
-</style>
+<link rel="canonical" href="https://vu-96.github.io/salahnow/ar/contact.html">
 <link rel="alternate" hreflang="en" href="https://vu-96.github.io/salahnow/contact.html">
 <link rel="alternate" hreflang="ar" href="https://vu-96.github.io/salahnow/ar/contact.html">
-<link rel="canonical" href="https://vu-96.github.io/salahnow/ar/contact.html">
+<link rel="preload" href="../fonts/amiri-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/naskh-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../site.css">
 </head>
-<body>
+<body class="plain">
 <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
-
-  <nav class="topnav"><a href="index.html">→ العودة إلى Salah Now</a></nav>
-
-  <main id="main">
-    <div class="card">
-      <img class="mark" src="../logo.png" width="84" height="84"
-           alt="Salah Now — a golden sun tracing its arc across a deep green sky">
-      <p class="eyebrow">تواصل</p>
-      <h1>تواصل معنا</h1>
-      <p class="intro">‏Salah Now من صنع فريق صغير في Valeed Labs. لسؤال، أو أمر يخصّ الخصوصية، أو أي شيء عن التطبيق، أرسل رسالة — يقرأ كلَّ رسالة إنسان.</p>
-      <a class="email" href="mailto:salahnowapp@gmail.com">
-        <span class="dot" aria-hidden="true"></span>salahnowapp@gmail.com
-      </a>
-      <p class="note">تستخدم التطبيق بالفعل؟ الإبلاغ مدمج في Salah Now نفسه، في الإعدادات — ويصحبه من التفاصيل الصغيرة ما يعيننا على تتبّع المشكلة. ولما سوى ذلك، البريد أفضل. ويمكنك أيضًا قراءة <a href="privacy.html">سياسة الخصوصية</a>.</p>
-    </div>
-  </main>
-
-  <footer>
-    <div class="lang">
-      <a href="../contact.html" lang="en" hreflang="en">English</a>
-      <span aria-hidden="true">·</span>
-      <a href="contact.html" lang="ar" hreflang="ar" aria-current="true">العربية</a>
-    </div>
-    <div class="links">
-      <a href="index.html">الرئيسية</a>
-      <a href="privacy.html">سياسة الخصوصية</a>
-      <a href="terms.html">شروط الاستخدام</a>
-    </div>
-    <div class="copy">© 2026 Valeed Labs · Salah Now</div>
-  </footer>
-
+<header class="masthead">
+  <a class="wordmark" href="index.html">SalahNow</a>
+  <a class="switch" href="../contact.html" lang="en" hreflang="en">English</a>
+</header>
+<main id="main" class="wrap">
+<h1>تواصل</h1>
+<p>لأي سؤال، أو مسألة تخص الخصوصية، أو أي شيء عن التطبيق، راسلنا على:</p>
+<a class="email" href="mailto:salahnowapp@gmail.com">salahnowapp@gmail.com</a>
+<p>يمكنك الإبلاغ عن مشكلة من الإعدادات، وتقرأ ما سيُرسل قبل أن يُرسل.</p>
+<p class="link-line"><a href="privacy.html">اقرأ سياسة الخصوصية</a></p>
+</main>
+<footer class="colophon">
+  <div class="lang">
+    <a href="../contact.html" lang="en" hreflang="en">English</a>
+    <span aria-hidden="true">·</span>
+    <a href="contact.html" lang="ar" hreflang="ar" aria-current="true">العربية</a>
+  </div>
+  <ul role="list">
+    <li><a href="privacy.html">سياسة الخصوصية</a></li>
+    <li><a href="terms.html">شروط الاستخدام</a></li>
+    <li><a href="contact.html" aria-current="page">تواصل</a></li>
+  </ul>
+  <div class="rule" aria-hidden="true"></div>
+  <p>الخطوط: Amiri وInter وNoto Naskh Arabic.</p>
+  <p>© 2026 Valeed Labs · SalahNow</p>
+</footer>
 </body>
 </html>
