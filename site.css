@@ -119,7 +119,7 @@ small,.small{font:400 .875rem/1.45 var(--ui);color:var(--muted);}
 .legal main>*,.plain main>*{max-width:35rem;}
 .legal .wrap,.plain .wrap{padding-block-end:0;}
 .legal h1,.plain h1{font:400 2.375rem/1.15 var(--display);margin-block-start:44px;}
-.legal header,.plain header{border:0;margin:0;padding:0;}
+.legal main>header{border:0;margin:0;padding:0;}
 .legal .eyebrow{font:400 .875rem/1.45 var(--ui);color:var(--muted);margin:0 0 12px;}
 .legal .lede{font:400 1.25rem/1.7 var(--display);color:var(--muted);margin:12px 0 0;}
 .legal .updated{font:400 .875rem/1.45 var(--ui);color:var(--muted);margin:20px 0 0;}
