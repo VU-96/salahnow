@@ -42,7 +42,7 @@ img{max-width:100%;}
 a{color:var(--link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em;}
 :focus-visible{outline:2px solid var(--link);outline-offset:3px;border-radius:2px;}
 
-.skip{position:absolute;inset-inline-start:-9999px;inset-block-start:0;z-index:10;
+.skip{position:absolute;inset-inline-start:-9999px;inset-block-start:8px;z-index:10;
   background:var(--ground);color:var(--link);padding:12px 20px;outline:2px solid var(--link);}
 .skip:focus{inset-inline-start:var(--m);}
 
@@ -120,26 +120,28 @@ small,.small{font:400 .875rem/1.45 var(--ui);color:var(--muted);}
 .legal,.plain{overflow-wrap:break-word;}
 .legal .wrap,.plain .wrap{padding-block-end:0;}
 .legal h1,.plain h1{font:400 2.375rem/1.15 var(--display);margin-block-start:44px;}
-.legal main>header{border:0;margin:0;padding:0;}
-.legal .eyebrow{font:400 .875rem/1.45 var(--ui);color:var(--muted);margin:0 0 12px;}
+.legal h1{margin-block-start:0;}
+.legal main>header{border:0;margin:0;padding:44px 0 0;}
+.legal .eyebrow{font:400 .875rem/1.45 var(--ui);color:var(--muted);margin:0 0 4px;}
 .legal .lede{font:400 1.25rem/1.7 var(--display);color:var(--muted);margin:12px 0 0;}
 .legal .updated{font:400 .875rem/1.45 var(--ui);color:var(--muted);margin:20px 0 0;}
-.legal .callout{margin:28px 0 0;padding-block:20px;border-block:1px solid var(--rule);}
+.legal .callout{margin:28px 0 0;padding-block:20px 0;border-block-start:1px solid var(--rule);}
 .legal .callout p{margin:0;color:var(--text);}
-.legal .note{font:400 .875rem/1.45 var(--ui);color:var(--text);margin:20px 0 0;padding-block-end:20px;border-block-end:1px solid var(--rule);}
+.legal .note{font:400 .875rem/1.45 var(--ui);color:var(--text);margin:20px 0 0;}
 .legal h2{font:400 1.5rem/1.25 var(--display);margin:44px 0 12px;padding-block-start:20px;border-block-start:1px solid var(--rule);}
-.legal p,.legal li{font:400 1.0625rem/1.65 var(--ui);color:var(--text);margin:0 0 12px;}
-.legal ul{padding-inline-start:20px;}
+.legal main p,.legal main li{font:400 1.0625rem/1.65 var(--ui);color:var(--text);margin:0 0 12px;}
+.legal main ul{padding-inline-start:20px;}
 .legal strong{font-weight:600;}
 .legal .table-scroll{overflow-x:auto;margin:0 0 12px;}
 .legal table{border-collapse:collapse;width:100%;min-width:30rem;font:400 1.0625rem/1.5 var(--ui);}
 .legal td{padding-block:12px;padding-inline-end:12px;border-block-end:1px solid var(--rule);vertical-align:top;color:var(--muted);text-align:start;}
 .legal td:first-child{color:var(--text);}
-.legal footer{margin-block-start:44px;padding-block:20px 64px;color:var(--muted);font:400 .875rem/1.45 var(--ui);}
-.legal footer p{font:inherit;color:inherit;margin:0;}
-.legal footer .lang{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-block-end:8px;}
-.legal footer .lang [aria-current="true"]{color:var(--text);text-decoration:none;}
-.legal footer a{display:inline-flex;align-items:center;min-height:44px;}
+@media (max-width:599px){
+  .legal table{min-width:0;}
+  .legal td{display:block;padding-inline-end:0;}
+  .legal td:first-child{border-block-end:0;padding-block-end:0;font-weight:600;}
+  .legal td+td{padding-block-start:4px;}
+}
 .plain .email{font:400 1.5rem/1.4 var(--display);display:inline-block;margin-block-start:20px;overflow-wrap:anywhere;}
 .plain p{margin-block-start:20px;}
 .plain .link-line{margin-block-start:28px;}
@@ -148,15 +150,16 @@ small,.small{font:400 .875rem/1.45 var(--ui);color:var(--muted);}
 html[lang="ar"] .lede{line-height:1.7;}
 html[lang="ar"] .support{font:400 1.1875rem/1.9 "Noto Naskh Arabic",var(--ui);}
 html[lang="ar"] h2{line-height:1.4;}
-html[lang="ar"] p{font:400 1.1875rem/1.9 "Noto Naskh Arabic",var(--ui);}
+/* :where() keeps this as weak as plain p, so .lede, .closing p, .colophon p win */
+:where(html[lang="ar"]) p{font:400 1.1875rem/1.9 "Noto Naskh Arabic",var(--ui);}
 html[lang="ar"] .rows li,html[lang="ar"] .link-line{font-size:1.125rem;line-height:1.8;}
 html[lang="ar"] .contents .name{line-height:1.6;}
 html[lang="ar"] .closing p{line-height:1.5;}
 html[lang="ar"] .legal h1,html[lang="ar"] .plain h1{font-size:2.25rem;line-height:1.4;}
 html[lang="ar"] .legal h2{line-height:1.5;}
-html[lang="ar"] .legal p,html[lang="ar"] .legal li,html[lang="ar"] .legal table{font-size:1.125rem;line-height:1.9;}
+html[lang="ar"] .legal main p,html[lang="ar"] .legal main li,html[lang="ar"] .legal table{font-size:1.125rem;line-height:1.9;}
 html[lang="ar"] .legal .lede{font:400 1.25rem/1.9 var(--display);}
-html[lang="ar"] small,html[lang="ar"] .plate figcaption,html[lang="ar"] .colophon,html[lang="ar"] .legal footer,html[lang="ar"] .legal .note,html[lang="ar"] .legal .updated{font-size:.9375rem;line-height:1.7;}
+html[lang="ar"] small,html[lang="ar"] .plate figcaption,html[lang="ar"] .colophon,html[lang="ar"] .legal .note,html[lang="ar"] .legal .updated{font-size:.9375rem;line-height:1.7;}
 
 @media (min-width:600px){
   .lede{font-size:1.75rem;}
@@ -164,7 +167,7 @@ html[lang="ar"] small,html[lang="ar"] .plate figcaption,html[lang="ar"] .colopho
   p{font-size:1.3125rem;}
   .closing p{font-size:2.75rem;}
   html[lang="ar"] h2{font-size:2.25rem;}
-  html[lang="ar"] p{font-size:1.1875rem;}
+  :where(html[lang="ar"]) p{font-size:1.1875rem;}
   html[lang="ar"] .closing p{font-size:2.5rem;}
 }
 @media (min-width:900px){

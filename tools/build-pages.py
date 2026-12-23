@@ -104,7 +104,7 @@ def colophon(lang, kind, page, badge):
     for i, (href, name) in enumerate(zip(links, t['links'])):
         out.append(f'    <li><a href="{href}"{cp if i == 2 else ""}>{esc(name)}</a></li>')
     out += ['  </ul>', '  <div class="rule" aria-hidden="true"></div>',
-            f'  <p>{esc(t["colophon"])}</p>', f'  <p>{esc(t["copy"])}</p>']
+            f'  <p>{esc(t["colophon"])}</p>', f'  <p><bdi>{esc(t["copy"])}</bdi></p>']
     if badge: out.append(f'  <p>{esc(t["tm"])}</p>')
     out.append('</footer>')
     return '\n'.join(out)
