@@ -20,6 +20,10 @@ ALLOWED = {
     'Commons', 'Attribution', 'INTERNET', 'English', 'com', 'valeedlabs',
     'salahnow', 'salahnowapp', 'gmail', 'com', 'tanzil', 'net', 'github',
     'https', 'Foundation', 'Furqaan', 'Drive', 'ID',
+    # The 2.7.0 legal pages: the host's name, the English translation's own
+    # title (quoted as published), and a licence address.
+    'GitHub', 'Pages', 'Translation', 'Rowwad', 'Center', 'QuranEnc',
+    'creativecommons', 'org', 'licenses',
 }
 
 def text_nodes(src):
