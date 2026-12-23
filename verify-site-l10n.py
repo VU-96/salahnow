@@ -24,7 +24,67 @@ ALLOWED = {
     # title (quoted as published), and a licence address.
     'GitHub', 'Pages', 'Translation', 'Rowwad', 'Center', 'QuranEnc',
     'creativecommons', 'org', 'licenses',
+    # 2027 site: the three typefaces named in the colophon, and the trademark line.
+    'Amiri', 'Inter', 'Noto', 'Naskh', 'Arabic', 'LLC',
 }
+
+PLATES = ['now', 'privacy', 'quran', 'qibla', 'lesson', 'tracker']
+HONESTY = 'كُتبت العربية بمساعدة نماذج ذكاء اصطناعي وراجعها اثنان منها، ولم يراجعها بعدُ متحدث أصلي'
+HONESTY_EN = 'The Arabic was written with the help of AI models and checked by two of them, not yet by a native speaker'
+CSP = ("default-src 'none'; img-src 'self' data:; style-src 'self'; font-src 'self'; "
+       "base-uri 'none'; form-action 'none'")
+PLAY = 'https://play.google.com/store/apps/details?id=com.valeedlabs.salahnow'
+BANNED = ['Masjid', 'Zakat', 'Qada', 'Names of Allah', 'daily card', 'small team', 'Profile tab',
+          'مسجد', 'مساجد', 'الزكاة', 'القضاء', 'أسماء الله']
+
+
+def check_page(name, src, problems):
+    """No script, no inline style, no handlers, no third party, CSP present."""
+    for m in re.finditer(r'<script\b([^>]*)>', src):
+        if 'application/ld+json' not in m.group(1):
+            problems.append(f'{name}: <script> that is not JSON-LD')
+    if re.search(r'<style\b', src): problems.append(f'{name}: inline <style>')
+    if re.search(r'\sstyle="', src): problems.append(f'{name}: style attribute')
+    if re.search(r'<[^>]+\son[a-z]+\s*=', src): problems.append(f'{name}: inline event handler')
+    for m in re.finditer(r'<(?:img|source|script|iframe)\b[^>]*\ssrc(?:set)?="([^"]+)"', src):
+        if re.match(r'(https?:)?//', m.group(1)): problems.append(f'{name}: third-party src {m.group(1)[:50]}')
+    for m in re.finditer(r'<link\b([^>]*)>', src):
+        a = m.group(1); h = re.search(r'href="([^"]+)"', a)
+        if h and re.match(r'(https?:)?//', h.group(1)) and not re.search(r'rel="(canonical|alternate)"', a):
+            problems.append(f'{name}: third-party link href {h.group(1)[:50]}')
+    for m in re.finditer(r'url\(\s*["\']?(https?:|//)', src): problems.append(f'{name}: url() to another origin')
+    for m in re.finditer(r'<a\b[^>]*\shref="([^"]+)"', src):
+        h = m.group(1)
+        if re.match(r'(https?:)?//', h) and not (h == PLAY or h == PLAY + '&hl=ar' or h.startswith(SITE_URL)):
+            problems.append(f'{name}: link to another origin {h[:60]}')
+    csp = re.search(r'<meta http-equiv="Content-Security-Policy" content="([^"]*)"', src)
+    if not csp or csp.group(1) != CSP: problems.append(f'{name}: CSP meta missing or different')
+    body = re.search(r'<body.*?</body>', src, re.S)
+    # The generated legal pages legitimately name features (Zakat, the daily
+    # card) and the mosque; the banned list guards the pages written by hand.
+    if body and not re.search(r'(privacy|terms)\.html$', name):
+        txt = re.sub(r'<[^>]+>', ' ', re.sub(r'<script.*?</script>', '', body.group(0), flags=re.S))
+        for w in BANNED:
+            if w.lower() in txt.lower(): problems.append(f'{name}: banned word "{w}"')
+    if 'Salah Now' in src: problems.append(f'{name}: "Salah Now" - the name is SalahNow, one word')
+
+
+SITE_URL = 'https://vu-96.github.io/salahnow'
+
+
+def check_css(problems):
+    css = (ROOT / 'site.css')
+    if not css.exists():
+        problems.append('site.css is missing'); return
+    t = css.read_text(encoding='utf-8')
+    if 'letter-spacing' in t: problems.append('site.css: letter-spacing')
+    if 'text-transform' in t: problems.append('site.css: text-transform')
+    stripped = re.sub(r'url\("data:[^)]*\)', '', t)
+    # token blocks are the two :root declarations
+    stripped = re.sub(r':root\{[^}]*\}', '', stripped)
+    lits = re.findall(r'#[0-9a-fA-F]{3,8}\b|rgba?\(|hsla?\(', stripped)
+    if lits: problems.append(f'site.css: colour literal outside the token blocks: {lits[:4]}')
+
 
 def text_nodes(src):
     body = re.search(r'<body.*?</body>', src, re.S)
@@ -96,12 +156,20 @@ def main():
         # beside the page, so the Arabic homepage must not reach up a level
         # for them.
         if ar_name == 'ar/index.html':
-            for shot in ('prayer-times', 'qibla', 'tracker', 'quran'):
-                if f'src="../{shot}.png"' in ar_src:
-                    problems.append(
-                        f'{ar_name}: uses the English {shot}.png')
-                if not (ROOT / 'ar' / f'{shot}.png').exists():
-                    problems.append(f'ar/{shot}.png is missing')
+            for shot in PLATES:
+                if re.search(rf'\.\./img/{shot}-', ar_src):
+                    problems.append(f'{ar_name}: uses the English {shot} plate')
+                if not (ROOT / 'ar' / 'img' / f'{shot}-720.webp').exists():
+                    problems.append(f'ar/img/{shot}-720.webp is missing')
+            if HONESTY not in re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', ar_src)):
+                problems.append(f'{ar_name}: the AI-review honesty line is missing')
+        if en_name == 'index.html':
+            if HONESTY_EN not in re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', en_src)):
+                problems.append(f'{en_name}: the AI-review honesty line is missing')
+
+        # Self-containment, on every page of both languages.
+        for name, src in ((en_name, en_src), (ar_name, ar_src)):
+            check_page(name, src, problems)
 
         # Both directions of the language switch, on both pages.
         for name, src in ((en_name, en_src), (ar_name, ar_src)):
@@ -112,6 +180,7 @@ def main():
             if 'rel="canonical"' not in src:
                 problems.append(f'{name}: no canonical URL')
 
+    check_css(problems)
     for p in problems:
         print('FAIL', p)
     print(f'\n{len(PAIRS)} page pairs · {len(problems)} problems')
