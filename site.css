@@ -117,6 +117,7 @@ small,.small{font:400 .875rem/1.45 var(--ui);color:var(--muted);}
 
 /* Legal, contact and 404: one 35rem column, start-aligned */
 .legal main>*,.plain main>*{max-width:35rem;}
+.legal,.plain{overflow-wrap:break-word;}
 .legal .wrap,.plain .wrap{padding-block-end:0;}
 .legal h1,.plain h1{font:400 2.375rem/1.15 var(--display);margin-block-start:44px;}
 .legal main>header{border:0;margin:0;padding:0;}
