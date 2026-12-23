@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<!-- Source of ar/share-card.jpg (1200x630), mirrored. Render as tools/share-card.html says,
+     saving to ar/share-card.jpg. Needs ar/img/now-720.webp. -->
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>Share card</title>
+<style>
+@font-face{font-family:"Amiri";src:url("../fonts/amiri-latin.woff2");unicode-range:U+0020-007E;}
+@font-face{font-family:"Amiri";src:url("../fonts/amiri-arabic.woff2");unicode-range:U+0600-06FF,U+200C-200F,U+FB50-FDFF,U+FE70-FEFF;}
+@font-face{font-family:"Noto Naskh Arabic";src:url("../fonts/naskh-arabic.woff2");}
+html,body{margin:0;width:1200px;height:630px;overflow:hidden;background:#0B1626;}
+.name{position:absolute;right:80px;top:136px;font:400 112px/1 "Amiri",serif;color:#EFEBE1;direction:ltr;}
+.col{position:absolute;right:80px;top:280px;width:520px;}
+.opener{display:flex;align-items:center;gap:12px;}
+.opener::before,.opener::after{content:"";flex:1;height:1px;background:#22354E;}
+.opener svg{fill:none;stroke:#E3C27A;stroke-width:1;}
+.l1{margin:44px 0 0;font:400 40px/1.5 "Amiri",serif;color:#EFEBE1;}
+.l2{margin:20px 0 0;font:400 30px/1.7 "Noto Naskh Arabic",sans-serif;color:#A9B3C1;}
+.plate{position:absolute;left:80px;top:80px;width:380px;border:1px solid #74849A;border-radius:4px;}
+</style></head><body>
+<div class="name">SalahNow</div>
+<div class="col"><div class="opener"><svg viewBox="0 0 16 16" width="20" height="20"><rect x="2.56" y="2.56" width="10.88" height="10.88"/><rect x="2.56" y="2.56" width="10.88" height="10.88" transform="rotate(45 8 8)"/></svg></div>
+<p class="l1">أوقات الصلاة والقبلة والقرآن والدروس.</p><p class="l2">مجاني، بلا إعلانات ولا حساب، دون إنترنت.</p></div>
+<img class="plate" src="../ar/img/now-720.webp" alt="">
+</body></html>

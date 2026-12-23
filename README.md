@@ -1,4 +1,4 @@
-# Salah Now
+# SalahNow
 
 A calm, private companion for your five daily prayers.
 

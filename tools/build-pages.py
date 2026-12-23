@@ -52,7 +52,7 @@ def head(lang, kind, title, desc, canon=None):
          f'<meta http-equiv="Content-Security-Policy" content="{ST.CSP}">']
     if kind == '404': h.append('<meta name="robots" content="noindex">')
     h += [f'<link rel="icon" type="image/png" sizes="512x512" href="{a}logo.png">',
-          f'<link rel="apple-touch-icon" href="{a}logo.png">']
+          f'<link rel="apple-touch-icon" href="{a}logo-180.png">']
     if canon: h.append(f'<link rel="canonical" href="{canon}">')
     return h
 

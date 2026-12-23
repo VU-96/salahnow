@@ -1,0 +1,44 @@
+Google Play badge guidelines, saved as proof (owner decision 23 Dec 2026).
+Source URL : https://partnermarketinghub.withgoogle.com/brands/google-play/google-play/lockups-icons-badges/#badges
+Fetched    : 23 December 2026
+Raw page   : 430374 bytes, SHA-256 0d88759a8656c484e29154febd2b9edd964b7ee9e4d478a99fad3345c040c8df
+             (the raw page is a client-rendered portal page with expiring signed links, so only its
+             badge section is kept here, as text, exactly as served)
+Artwork    : https://partnermarketinghub.withgoogle.com/storage/api/pages/27277/assets/?folder=65627
+             Badge_GetItOnGP_enus_Digital_Fullcolor_GooglePlay.svg  (uuid 427b1544-b8c7-411f-a6f0-47680ccc6e6b)
+             Badge_GetItOnGP_arsa_Digital_Fullcolor_GooglePlay.svg  (uuid 521aab43-87b2-4da9-bfe2-4b1f31788f3a)
+             Originals in vendor/google-play/, byte-identical copies: img/google-play-badge-en.svg and ar/img/google-play-badge-ar.svg.
+Note       : the page did NOT carry a trademark sentence. The line in the colophon
+             ("Google Play and the Google Play logo are trademarks of Google LLC.") is the
+             standard attribution and is not quoted from this page.
+-----------------------------------------------------------------------
+Google Play badges can be used in marketing campaigns to promote content on Google Play. If you’re driving customers to download content on Google Play, please use Google Play badges rather than Google Play lockups.
+There are two different badges you can use:
+Get it on Google Play badge
+Use this version to drive downloads on Google Play.
+Pre-register on Google Play badge
+Use this version to drive pre-registration on Google Play.
+To ensure that the badge is always legible, follow these minimum size guidelines for both version of the badge:
+Minimum digital size
+The badge height must be a minimum of 28px.
+Minimum print size
+The badge height must be a minimum of 0.3 inches / 7.6mm.
+When placing the Google Play badge with other application store badges, make sure the Google Play badge is the same size or larger than the other badges.
+Always be sure to leave enough clear space around the badge. To determine the minimum amount of clear space, use one-quarter of the height of the badge.
+Make sure to place the badge on an appropriate background. Use only solid backgrounds or simple background images that create enough contrast with the badge.
+When the marketing campaign is in a language other than English, use the localized badge version that aligns with the language of your marketing campaign. You can 
+find localized versions here
+.
+Things to avoid
+                DON'T
+            Don’t use outdated badge artwork. Always download the most recent version from Partner Marketing Hub.
+                DON'T
+            Don’t change the badge color.
+                DON'T
+            Don’t remove or rearrange badge elements, or otherwise adjust the badge in any way.
+                DON'T
+            Don’t use low-resolution badges or any badge with illegible text.
+                DON'T
+            Don’t alter the scale of the wordmark or icon.
+                DON'T
+            Don’t use Google Play lockups to drive users to download content. Instead, use the badge.
