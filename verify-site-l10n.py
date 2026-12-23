@@ -5,7 +5,7 @@ The site is two copies of the same markup with the text swapped, so the
 failure mode is not a broken page — it is a page that looks finished and has
 an English paragraph in the middle of it. That is what this looks for.
 """
-import pathlib, re, sys
+import html, pathlib, re, sys
 
 ROOT = pathlib.Path(__file__).resolve().parent
 PAIRS = [('index.html', 'ar/index.html'), ('privacy.html', 'ar/privacy.html'),
@@ -54,7 +54,7 @@ def check_page(name, src, problems):
             problems.append(f'{name}: third-party link href {h.group(1)[:50]}')
     for m in re.finditer(r'url\(\s*["\']?(https?:|//)', src): problems.append(f'{name}: url() to another origin')
     for m in re.finditer(r'<a\b[^>]*\shref="([^"]+)"', src):
-        h = m.group(1)
+        h = html.unescape(m.group(1))
         if re.match(r'(https?:)?//', h) and not (h == PLAY or h == PLAY + '&hl=ar' or h.startswith(SITE_URL)):
             problems.append(f'{name}: link to another origin {h[:60]}')
     csp = re.search(r'<meta http-equiv="Content-Security-Policy" content="([^"]*)"', src)
