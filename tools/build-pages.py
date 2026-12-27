@@ -222,8 +222,8 @@ def home(lang):
     toc += ['</ol>', '</nav>']
     body = [now_header(lang), '<main id="main" class="page">', '\n'.join(toc)]
     body += [chapter(lang, *c) for c in ST.CHAPTERS]
-    body += ['<section class="closing">', '<div class="closing-inner">', f'<p>{esc(t["closing"])}</p>',
-             badge_link(lang), '</div>', '</section>', '</main>', colophon(lang, 'home', 'index.html', True)]
+    body += ['<section class="closing brand end-isha">', f'<p>{esc(t["closing"])}</p>',
+             badge_link(lang), '</section>', '</main>', colophon(lang, 'home', 'index.html', True)]
     return '\n'.join(h) + '\n</head>\n<body>\n' + '\n'.join(body) + '\n</body>\n</html>\n'
 
 

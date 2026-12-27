@@ -60,7 +60,8 @@ a{color:var(--accent);text-decoration:underline;text-decoration-thickness:1px;te
 .masthead .wordmark{font:400 1.25rem/1.3 var(--display);color:var(--text);text-decoration:none;
   min-height:44px;display:inline-flex;align-items:center;}
 .masthead .wordmark:hover,.masthead .wordmark:focus-visible{text-decoration:underline;}
-.masthead .switch{font:600 .9375rem/1.7 var(--ui);min-height:44px;display:inline-flex;align-items:center;}
+.masthead .switch{font:600 .9375rem/1.2 var(--ui);min-height:44px;display:inline-flex;align-items:center;padding-inline:18px;border:1px solid var(--outline);border-radius:999px;color:var(--text);text-decoration:none;}
+.masthead .switch:hover,.masthead .switch:focus-visible{background:var(--tint);border-color:var(--accent);}
 html[lang="en"] a[lang="ar"]{font-family:system-ui,sans-serif;}
 
 /* The brand surface: header, picture band, closing card */
@@ -136,20 +137,19 @@ small,.small{font:400 .875rem/1.45 var(--ui);color:var(--muted);}
 .info[open] .i{stroke:var(--accent);}
 .info>p{background:var(--well);border-radius:12px;padding:16px;margin:12px 0 0;}
 
-/* Closing band */
-.closing{margin-block-start:88px;padding-block:64px;background-color:var(--brand);color:var(--on-brand);
-  background-image:var(--lattice);}
-.closing p{font:400 2rem/1.2 var(--display);color:var(--on-brand);margin:0 0 13px;}
-.closing :focus-visible{outline-color:var(--on-brand);}
+/* Closing card: the page ends on Isha */
+.closing{margin-block-start:64px;padding:44px 20px;border-radius:32px;text-align:center;}
+.closing p{font:400 2rem/1.2 var(--display);margin:0 0 13px;}
+.closing .badge{margin-inline-start:0;}
 
 /* Colophon */
-.colophon{padding-block:44px 64px;color:var(--muted);font:400 .875rem/1.45 var(--ui);}
+.colophon{padding-block:20px 64px;color:var(--muted);font:400 .875rem/1.45 var(--ui);}
 .colophon p,.colophon ul,.colophon li,.colophon div{font:inherit;color:inherit;margin:0;}
 .colophon .lang{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-block-end:8px;}
 .colophon .lang [aria-current="true"]{color:var(--text);text-decoration:none;}
 .colophon ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:0 20px;}
 .colophon a{display:inline-flex;align-items:center;min-height:44px;}
-.colophon .rule{width:28px;height:1px;background:var(--outline);margin-block:12px;}
+.colophon .rule{width:28px;height:1px;background:var(--rule);margin-block:12px;}
 .colophon p+p{margin-block-start:8px;}
 
 /* Legal, contact and 404: one 35rem column, start-aligned */
@@ -160,12 +160,12 @@ small,.small{font:400 .875rem/1.45 var(--ui);color:var(--muted);}
 .legal h1{margin-block-start:0;}
 .legal main>header{border:0;margin:0;padding:44px 0 0;}
 .legal .eyebrow{font:400 .875rem/1.45 var(--ui);color:var(--muted);margin:0 0 4px;}
-.legal .lede{font:400 1.25rem/1.7 var(--display);color:var(--muted);margin:12px 0 0;}
+.legal .lede{font:400 1.0625rem/1.65 var(--ui);color:var(--muted);margin:12px 0 0;}
 .legal .updated{font:400 .875rem/1.45 var(--ui);color:var(--muted);margin:20px 0 0;}
-.legal .callout{margin:28px 0 0;padding-block:20px 0;border-block-start:1px solid var(--rule);}
+.legal .callout{margin:28px 0 0;padding:20px;background:var(--surface);border:0;border-radius:22px;}
 .legal .callout p{margin:0;color:var(--text);}
 .legal .note{font:400 .875rem/1.45 var(--ui);color:var(--text);margin:20px 0 0;}
-.legal h2{font:400 1.5rem/1.25 var(--display);margin:44px 0 12px;padding-block-start:20px;border-block-start:1px solid var(--rule);}
+.legal h2{font:600 1.1875rem/1.3 var(--ui);margin:44px 0 12px;padding-block-start:20px;border-block-start:1px solid var(--rule);}
 .legal main p,.legal main li{font:400 1.0625rem/1.65 var(--ui);color:var(--text);margin:0 0 12px;}
 .legal main ul{padding-inline-start:20px;}
 .legal strong{font-weight:600;}
@@ -180,7 +180,7 @@ small,.small{font:400 .875rem/1.45 var(--ui);color:var(--muted);}
   .legal td+td{padding-block-start:4px;}
 }
 .plain .email{font:400 1.5rem/1.4 var(--display);display:inline-block;margin-block-start:20px;overflow-wrap:anywhere;}
-.plain p{margin-block-start:20px;}
+.plain p{margin-block-start:20px;line-height:1.65;}
 .plain .link-line{margin-block-start:28px;}
 
 /* Arabic: no tracking is ever set; taller lines */
@@ -193,7 +193,7 @@ html[lang="ar"] .closing p{line-height:1.5;}
 html[lang="ar"] .legal h1,html[lang="ar"] .plain h1{font-size:2.25rem;line-height:1.4;}
 html[lang="ar"] .legal h2{line-height:1.5;}
 html[lang="ar"] .legal main p,html[lang="ar"] .legal main li,html[lang="ar"] .legal table{font-size:1.125rem;line-height:1.9;}
-html[lang="ar"] .legal .lede{font:400 1.25rem/1.9 var(--display);}
+html[lang="ar"] .legal .lede{font:400 1.125rem/1.9 "Noto Naskh Arabic",var(--ui);}
 
 @media (min-width:600px){
   .now .lede{font-size:1.75rem;}
@@ -213,11 +213,11 @@ html[lang="ar"] .legal .lede{font:400 1.25rem/1.9 var(--display);}
   .band{padding:28px 28px 0;}
   .plain .rows{columns:2;column-gap:44px;}
   .plain .rows li{border-block-start:0;border-block-end:1px solid var(--rule);}
-  .closing{padding-block:88px 88px;}
+  .closing{padding:64px 44px;}
 }
 
 @media print{
   :root{--ground:Canvas;--text:CanvasText;--muted:CanvasText;--accent:CanvasText;--brand:Canvas;--on-brand:CanvasText;}
-  .closing{background-image:none;}
-  .badge,.plate{display:none;}
+  .brand{background:none;color:CanvasText;}
+  .badge,.plate,.band,.chips,.now-bar{display:none;}
 }
