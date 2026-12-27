@@ -89,7 +89,7 @@ html[lang="en"] a[lang="ar"]{font-family:system-ui,sans-serif;}
 
 /* A plate: caption above, centred; the phone stands on an edge and runs off it */
 .plate{margin:0 auto;display:flex;flex-direction:column;align-items:center;width:min(100%,17.5rem);}
-.plate figcaption{order:-1;font:400 .875rem/1.4 var(--ui);color:var(--on-brand-muted);margin-block-end:12px;text-align:center;}
+.plate figcaption{order:-1;font:400 .875rem/1.4 var(--ui);color:var(--on-brand-muted);margin-block-end:12px;text-align:center;text-wrap:balance;}
 .phone{display:block;width:100%;border:6px solid var(--bezel);border-block-end:0;border-radius:30px 30px 0 0;overflow:hidden;background:var(--bezel);}
 .phone img{display:block;width:100%;height:auto;border-radius:24px 24px 0 0;}
 .now .phone{max-height:26rem;}
@@ -99,8 +99,7 @@ html[lang="en"] a[lang="ar"]{font-family:system-ui,sans-serif;}
 .opener{display:flex;align-items:center;gap:12px;margin:44px 0 14px;
   font:400 1.375rem/1.3 var(--display);color:var(--gold-text);text-align:center;scroll-margin-top:20px;}
 .opener::before,.opener::after{content:"";flex:1;min-width:16px;height:1px;background:var(--rule);}
-small,.small{font:400 .875rem/1.45 var(--ui);color:var(--muted);}
-.lede{font:400 1.5rem/1.35 var(--display);margin:0;}
+.lede{font:400 1.5rem/1.35 var(--display);margin:0;text-wrap:balance;}
 
 /* Contents: chips */
 .chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;}
@@ -113,7 +112,6 @@ small,.small{font:400 .875rem/1.45 var(--ui);color:var(--muted);}
 .tile-text{padding:20px;}
 .tile-text>:first-child{margin-block-start:0;}
 .band{padding:20px 20px 0;display:flex;align-items:flex-end;}
-.tile p.lede,.info .lede{font:400 1.5rem/1.35 var(--display);}
 .tile .link-line{margin-block-start:16px;}
 
 /* Rows */
@@ -140,7 +138,7 @@ small,.small{font:400 .875rem/1.45 var(--ui);color:var(--muted);}
 
 /* Closing card: the page ends on Isha */
 .closing{margin-block-start:64px;padding:44px 20px;border-radius:32px;text-align:center;}
-.closing p{font:400 2rem/1.2 var(--display);margin:0 0 13px;}
+.closing p{font:400 2rem/1.2 var(--display);margin:0 0 13px;text-wrap:balance;}
 .closing .badge{margin-inline-start:0;}
 
 /* Colophon */
@@ -180,6 +178,7 @@ small,.small{font:400 .875rem/1.45 var(--ui);color:var(--muted);}
   .legal td:first-child{border-block-end:0;padding-block-end:0;font-weight:600;}
   .legal td+td{padding-block-start:4px;}
 }
+@media (min-width:1100px){.now{max-width:66rem;margin:20px auto 0;border-radius:32px;}}
 .plain .email{font:400 1.5rem/1.4 var(--display);display:inline-block;margin-block-start:20px;overflow-wrap:anywhere;}
 .plain p{margin-block-start:20px;line-height:1.65;}
 .plain .link-line{margin-block-start:28px;}
@@ -189,8 +188,8 @@ html[lang="ar"] .lede{line-height:1.7;}
 html[lang="ar"] .opener{line-height:1.6;}
 html[lang="ar"] p,html[lang="ar"] .rows li,html[lang="ar"] .info>p,html[lang="ar"] .link-line{font-family:"Noto Naskh Arabic",var(--ui);font-size:1.125rem;line-height:1.8;}
 html[lang="ar"] .now .support{font:400 1.125rem/1.8 "Noto Naskh Arabic",var(--ui);}
-html[lang="ar"] .chips a,html[lang="ar"] .pill,html[lang="ar"] .plate figcaption,html[lang="ar"] small,html[lang="ar"] .colophon,html[lang="ar"] .legal .note,html[lang="ar"] .legal .updated{font-size:.9375rem;line-height:1.7;}
-html[lang="ar"] .closing p{line-height:1.5;}
+html[lang="ar"] .chips a,html[lang="ar"] .pill,html[lang="ar"] .plate figcaption,html[lang="ar"] .colophon p,html[lang="ar"] .colophon,html[lang="ar"] .legal .note,html[lang="ar"] .legal .updated{font-size:.9375rem;line-height:1.7;}
+html[lang="ar"] .closing p{font:400 2rem/1.5 var(--display);}
 html[lang="ar"] .legal h1,html[lang="ar"] .plain h1{font-size:2.25rem;line-height:1.4;}
 html[lang="ar"] .legal h2{line-height:1.5;}
 html[lang="ar"] .legal main p,html[lang="ar"] .legal main li,html[lang="ar"] .legal table{font-size:1.125rem;line-height:1.9;}
@@ -202,7 +201,6 @@ html[lang="ar"] .legal .lede{font:400 1.125rem/1.9 "Noto Naskh Arabic",var(--ui)
   html[lang="ar"] .closing p{font-size:2.5rem;}
 }
 @media (min-width:900px){
-  .now{max-width:66rem;margin:20px auto 0;border-radius:32px;}
   .now-body{grid-template-columns:minmax(0,1fr) 20rem;align-items:end;gap:44px;}
   .now-text{align-self:center;padding-block-end:44px;}
   .now .plate{width:20rem;}
@@ -218,7 +216,7 @@ html[lang="ar"] .legal .lede{font:400 1.125rem/1.9 "Noto Naskh Arabic",var(--ui)
 }
 
 @media print{
-  :root{--ground:Canvas;--text:CanvasText;--muted:CanvasText;--accent:CanvasText;--brand:Canvas;--on-brand:CanvasText;}
+  :root{--ground:Canvas;--text:CanvasText;--muted:CanvasText;--accent:CanvasText;--brand:Canvas;--on-brand:CanvasText;--on-brand-soft:CanvasText;--gold-on-brand:CanvasText;}
   .brand{background:none;color:CanvasText;}
-  .badge,.plate,.band,.chips,.now-bar{display:none;}
+  .badge,.plate,.band,nav,.now-bar{display:none;}
 }
