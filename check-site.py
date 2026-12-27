@@ -262,6 +262,26 @@ for n, (p, src) in parsed.items():
     csp = [m.get('content') for m in p.meta if m.get('http-equiv') == 'Content-Security-Policy']
     if csp != [ST.CSP]: fail(f'{n}: CSP meta differs from site_text.CSP')
 
+# Home structure (blueprint 8.4): the shapes the design is made of must all be there.
+IDS = [c[0] for c in ST.CHAPTERS]
+for name in ('index.html', 'ar/index.html'):
+    if name not in parsed: continue
+    src = parsed[name][1]
+    cnt = lambda pat: len(re.findall(pat, src))
+    if cnt(r'<header class="now ') != 1: fail(f'{name}: need exactly one header.now')
+    chips = re.search(r'<ol class="chips"[^>]*>(.*?)</ol>', src, re.S)
+    hrefs = re.findall(r'<a href="#([^"]+)"', chips.group(1)) if chips else []
+    if hrefs != IDS: fail(f'{name}: contents chips {hrefs} do not match the chapter ids {IDS}')
+    for want, pat, label in ((5, r'class="tile"', '.tile'), (2, r'class="chapter plain"', '.plain'),
+                             (6, r'class="phone"', '.phone')):
+        if cnt(pat) != want: fail(f'{name}: {cnt(pat)} {label}, need {want}')
+    if cnt(r'<details\b') != 1 or not re.search(r'<details[^>]*>\s*<summary', src): fail(f'{name}: need one <details> with a <summary>')
+    if cnt(r'<svg class="tick') != 2 or cnt(r'<svg class="tick on"') != 1: fail(f'{name}: need two ticks, one .on')
+    tc = [m.get('content') for m in parsed[name][0].meta if m.get('name') == 'theme-color']
+    if tc != ['#0F5C4A', '#13283F']: fail(f'{name}: theme-color {tc} is not the brand pair')
+    for i in IDS:
+        if i not in parsed[name][0].ids: fail(f'{name}: chapter id {i} missing')
+
 # Budgets
 sizes = {}
 

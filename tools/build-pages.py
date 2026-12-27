@@ -148,24 +148,40 @@ def rows(items, cls='rows'):
             '\n'.join(f'  <li>{x}</li>' for x in items) + '\n</ul>')
 
 
+INFO_SVG = ('<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.2"/>'
+            '<path d="M12 11v6M12 7.6v.2"/></svg>')
+TICK_ON = ('<svg class="tick on" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="18"/>'
+           '<path d="M10.5 18.5l5 5 10-11"/></svg>')
+TICK_OFF = '<svg class="tick" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="17"/></svg>'
+END = {'qibla': 'end-asr', 'learn': 'end-asr', 'record': 'end-maghrib'}  # the day moves on down the page
+
+
 def chapter(lang, cid, ti, key, pi):
     t = ST.T[lang]; name = t['toc'][ti]
     if key == 'privacy':
         p = t['privacy']
-        text = [f'<p class="lede">{esc(p["lede"])}</p>', f'<p>{esc(p["p1"])}</p>', f'<p>{esc(p["p2"])}</p>',
+        text = [f'<details class="info">\n  <summary><span class="lede">{esc(p["lede"])}</span>{INFO_SVG}</summary>\n'
+                f'  <p>{esc(p["p1"])}</p>\n</details>',
+                f'<p>{esc(p["p2"])}</p>',
                 rows([esc(r) for r in p['rows']]), f'<p>{esc(p["p3"])}</p>',
                 f'<p class="link-line"><a href="privacy.html">{esc(p["link"])}</a></p>']
     elif key == 'reading':
         *plain, (pre, link) = t['reading']
-        text = [rows([esc(x) for x in plain] + [f'{esc(pre)}<a href="contact.html">{esc(link)}</a>'])]
+        text = [rows([esc(x) for x in plain] + [f'<span>{esc(pre)}<a href="contact.html">{esc(link)}</a></span>'])]
+    elif key == 'record':
+        items = [esc(x) for x in t[key]]
+        items[0] += TICK_ON; items[1] += TICK_OFF  # the two states of a prayer in the record
+        text = [rows(items)]
     else:
         text = [rows([esc(x) for x in t[key]])]
-    out = [f'<section class="chapter" id="{cid}" aria-labelledby="h-{cid}">', OPENER,
-           f'<h2 id="h-{cid}">{esc(name)}</h2>']
+    out = [f'<section class="chapter{"" if pi is not None else " plain"}" aria-labelledby="{cid}">',
+           f'<h2 class="opener" id="{cid}">{esc(name)}</h2>']
     if pi is not None:
-        out += ['<div class="chapter-body">', '<div class="text">', *text, '</div>', plate(lang, pi), '</div>']
+        out += ['<div class="tile">', '<div class="tile-text">', *text, '</div>',
+                '<div class="' + ' '.join(['band', 'brand'] + ([END[cid]] if cid in END else [])) + '">',
+                plate(lang, pi), '</div>', '</div>']
     else:
-        out += ['<div class="two-col">', *text, '</div>']
+        out += text
     out.append('</section>')
     return '\n'.join(out)
 
@@ -199,13 +215,12 @@ def home(lang):
           f'  "description": "{t["desc"] if not ar else t["desc"]}",\n  "url": "{canon}",\n  "image": "{card}",\n'
           '  "author": {\n    "@type": "Organization",\n    "name": "Valeed Labs"\n  }\n}')
     h.append(f'<script type="application/ld+json">\n{ld}\n</script>')
-    toc = ['<nav class="contents" aria-labelledby="h-contents">', OPENER,
-           f'<h2 id="h-contents">{esc(t["contents"])}</h2>', '<ol>']
+    toc = ['<nav aria-labelledby="h-contents">', f'<h2 class="opener" id="h-contents">{esc(t["contents"])}</h2>',
+           '<ol class="chips" role="list">']
     for cid, ti, _, _ in ST.CHAPTERS:
-        toc.append(f'  <li><a href="#{cid}"><span class="name">{esc(t["toc"][ti])}</span>'
-                   f'<span class="leader" aria-hidden="true"></span><span class="n" aria-hidden="true">{ti + 1}</span></a></li>')
+        toc.append(f'  <li><a href="#{cid}">{esc(t["toc"][ti])}</a></li>')
     toc += ['</ol>', '</nav>']
-    body = [now_header(lang), '<main id="main">', '\n'.join(toc)]
+    body = [now_header(lang), '<main id="main" class="page">', '\n'.join(toc)]
     body += [chapter(lang, *c) for c in ST.CHAPTERS]
     body += ['<section class="closing">', '<div class="closing-inner">', f'<p>{esc(t["closing"])}</p>',
              badge_link(lang), '</div>', '</section>', '</main>', colophon(lang, 'home', 'index.html', True)]
