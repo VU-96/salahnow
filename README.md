@@ -20,3 +20,5 @@ A quiet companion for the five daily prayers.
 
 Website:
 https://vu-96.github.io/salahnow/
+
+The site's design follows the app's (the Now header, section openers, the tile and the plain group); the reasoning is in `docs/architect/WEBSITE-APPLIKE-BLUEPRINT.md` in the app repository. The pages are written by `tools/build-pages.py` from `tools/site_text.py`; `check-site.py` and `verify-site-l10n.py` guard them.

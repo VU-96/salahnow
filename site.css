@@ -1,6 +1,7 @@
-/* SalahNow site. One stylesheet for every page. No script, no motion, no boxes.
-   Colour tokens are the app's (lib/core/design/tokens.dart); see
-   docs/architect/WEBSITE-2027-BLUEPRINT.md in the app repo for the why. */
+/* SalahNow site: one stylesheet, no script, no motion. The look is the app's
+   (lib/core/design/tokens.dart); the why is in
+   docs/architect/WEBSITE-APPLIKE-BLUEPRINT.md in the app repo. Logical
+   properties only, so Arabic mirrors; check-site.py guards the tokens. */
 
 @font-face{font-family:"Amiri";src:url("fonts/amiri-latin.woff2") format("woff2");
   font-weight:400;font-style:normal;font-display:swap;
