@@ -68,7 +68,7 @@ T = {
   'record': [
     'Mark a prayer when you pray it. No scores and no pressure',
     'A prayer you missed can still be made up, and marked as prayed later',
-    'Choose one small habit to keep beside a prayer on Tracker. It is extra, and never counted as missed',
+    'Keep small habits beside your prayers on Tracker. They are extra, and never counted as missed',
     'Leave out days for menstruation, illness or any other reason; they never count against you',
     'A month at a glance, and a backup file that you keep'],
   'reading': [
@@ -82,15 +82,15 @@ T = {
   'copy': '© 2026 Valeed Labs · SalahNow',
   'tm': 'Google Play and the Google Play logo are trademarks of Google LLC.',
   'captions': ['Now. Light theme.', 'Data & privacy, in Settings. Light theme.',
-               'The Quran, at Al-Faatiha. Dark theme.', 'Qibla. Dark theme.',
+               'The Quran, at Al-Fātihah. Dark theme.', 'Qibla. Dark theme.',
                'A lesson page. Light theme.', 'Tracker. Light theme.'],
   'alts': [
     "The Now screen: a green header with the next prayer and the time left, then today's prayer times in a list, each with a circle to mark it.",
     'The Data & privacy page in Settings, with the headings "Nothing leaves this phone unless you send it" and "No account, no analytics, no ads".',
-    "The Quran reader open at Al-Faatiha: the surah's name between two rules, then its verses in Arabic, each closed with a numbered mark.",
-    'The Qibla screen: a compass ring with the Kaaba mark at the top and the words "Facing the Qibla", then the bearing, the distance to the Kaaba and "Compass trusted".',
-    'A lesson page, "Shortening the prayer when travelling", page 1 of 10: a short paragraph with the book it is based on named beneath it.',
-    'The Tracker screen: this week as a row of squares, then the month as rings, one for each day, with a key for Marked, Not marked and Exempt.'],
+    "The Quran reader open at Al-Fātihah: the surah's name between two rules, then its verses in Arabic, each closed with a numbered mark, with the English meaning under each.",
+    'The Qibla screen, from Jeddah: a compass ring with the Kaaba mark on it and the words "Turn left" with the angle, then the Qibla bearing, the distance to the Kaaba and "Compass trusted".',
+    'A lesson page, "Praying on a journey", page 1 of 6: a short paragraph with the book it is based on named beneath it, then where scholars differ.',
+    'The Tracker screen: this week as a row of squares, then the month, with a ring on each day that has prayers marked, and a key for Marked, Not marked and Exempt.'],
   'contact': {
     'title': 'SalahNow: Contact', 'desc': 'Contact SalahNow: a question, a privacy matter, or anything about the app.',
     'h1': 'Contact',
@@ -103,12 +103,12 @@ T = {
  'ar': {
   'title': 'SalahNow: أوقات الصلاة والقبلة والقرآن والدروس',
   'desc': 'أوقات الصلاة والقبلة والقرآن والدروس. مجاني، بلا إعلانات ولا حساب، دون إنترنت.',
-  'og_alt': 'شاشة «الآن» في SalahNow بجانب اسم التطبيق',  # NEW
+  'og_alt': 'شاشة «الآن» في SalahNow بجانب اسم التطبيق',
   'skip': 'تخطَّ إلى المحتوى',
   'lede': 'رفيق هادئ للصلوات الخمس.',
   'support': 'التطبيق مجاني، بلا إعلانات ولا حساب ولا مشتريات، ويعمل دون اتصال بالإنترنت.',
-  'badge_alt': 'احصل عليه من Google Play',  # NEW
-  'contents': 'المحتويات',  # NEW
+  'badge_alt': 'احصل عليه من Google Play',
+  'contents': 'المحتويات',
   'toc': ['البيانات والخصوصية', 'أوقات الصلاة', 'القرآن', 'القبلة', 'تعلَّم', 'سجلّك', 'مُيسَّر للقراءة'],
   'privacy': {
     'lede': 'ليس في التطبيق إذن الإنترنت أصلًا.',
@@ -116,8 +116,8 @@ T = {
     'p2': 'لا يغادر هاتفك سجلُّك ولا موقعك ولا إعداداتك إلا حين تختار أنت ذلك:',
     'rows': ['ملف نسخة احتياطية تحفظه', 'تقرير مشكلة ترسله', 'شيء تشاركه',
              'النقل المباشر بين الهاتفين في أندرويد عند إعداد هاتف جديد'],
-    'p3': 'لا تحليلات ولا تتبّع ولا مشتريات داخل التطبيق. يمكنك الإبلاغ عن مشكلة من الإعدادات، أو عن خطأ في أي نص مصدري، وتقرأ ما سيُرسل قبل أن يُرسل.',  # NEW (the mistake clause)
-    'link': 'اقرأ سياسة الخصوصية',  # NEW
+    'p3': 'لا تحليلات ولا تتبّع ولا مشتريات داخل التطبيق. يمكنك الإبلاغ عن مشكلة من الإعدادات، أو عن خطأ في أي نص منقول عن مصدره، وتقرأ ما سيُرسل قبل أن يُرسل.',
+    'link': 'اقرأ سياسة الخصوصية',
   },
   'prayer': [
     'تُحسب على هاتفك من موقعك',
@@ -132,49 +132,49 @@ T = {
     'انتقل إلى أي سورة أو جزء أو صفحة، وابحث بالاسم أو بالرقم مثل 2:255 أو بالعربية',
     'يحفظ لك التطبيق موضعك، ويمكنك وضع خطة لختم القرآن بحلول تاريخ تختاره',
     'في الواجهة الإنجليزية يظهر المعنى بالإنجليزية تحت كل آية',
-    'احفظ أي سورة، كاملةً أو جزءًا تختاره منها: تبقى الآيات مخفية حتى تلمسها، ويمكن مراجعة السورة الطويلة بالصفحة أو بالآيات'],
+    'احفظ أي سورة، كاملةً أو آياتٍ تختارها منها: تبقى الآيات مخفية حتى تلمسها، ويمكن مراجعة السورة الطويلة بالصفحة أو بالآيات'],
   'qibla': ['بوصلة لا تشير إلا حين تكون قراءتها موثوقة', 'مصحَّحة بحسب الانحراف المغناطيسي', 'مساجد قريبة من موقعك، من OpenStreetMap، محفوظة داخل التطبيق فتعمل القائمة دون اتصال بالإنترنت. قد تكون ناقصة أو قديمة'],
   'learn': [
-    'دروس قصيرة في أركان الإسلام وأركان الإيمان الستة، والوضوء والطهارة، والصلاة، والصيام ورمضان، والزكاة، والحج والعمرة، والسنة الهجرية والعيدين، والدخول في الإسلام',  # NEW
-    'كلمات الصلاة بالعربية، مع طريقة نطقها ومعناها',  # NEW
+    'دروس قصيرة في أركان الإسلام وأركان الإيمان الستة، والوضوء والطهارة، والصلاة، والصيام ورمضان، والزكاة، والحج والعمرة، والسنة الهجرية والعيدين، والدخول في الإسلام',
+    'كلمات الصلاة بالعربية، وفي الواجهة الإنجليزية طريقة نطقها ومعناها',
     'ما اتفق عليه العلماء، وما اختلفت فيه المذاهب الأربعة. ولا يرجّح SalahNow قولًا، ويذكر كل درس الكتب التي يستند إليها',
-    'أبلِغ عن خطأ في أي نص من النصوص المصدرية، وتقرأ ما سيُرسل قبل أن يُرسل',  # NEW
+    'أبلِغ عن خطأ في أي نص منقول عن مصدره، وستقرأ ما سيُرسل قبل إرساله',
     'الأدعية والأذكار لأوقات اليوم، ومع كل منها مصدرها',
     'عدّاد للتسبيح، مع الأذكار التي تُقال بعد الصلاة',
     'تقويم، وأوقات السحور والإفطار في رمضان، وتذكير بيوم الجمعة'],
   'record': [
     'سجّل الصلاة حين تصلّيها. بلا درجات وبلا ضغط',
-    'الصلاة الفائتة يمكن قضاؤها وتسجيلها بأنك صلّيتها لاحقًا',  # NEW
-    'اختر عادة صغيرة واحدة إلى جانب صلاة في «المتابعة». هي إضافة، ولا تُحسب فائتة أبدًا',  # NEW
+    'الصلاة الفائتة يمكن قضاؤها وتسجيل أنك صلّيتها لاحقًا',
+    'حافظ على عادات صغيرة إلى جانب صلواتك في «المتابعة». وهي زيادة لا تُحسب فائتة أبدًا',
     'استثنِ أيامًا بسبب الحيض أو المرض أو أي سبب آخر؛ لا تُحسب عليك أبدًا',
     'نظرة على الشهر كله، وملف نسخة احتياطية تحتفظ به'],
   'reading': [
     'مظهر فاتح وآخر داكن',
     'إعداد لحجم الخط للآيات والأحاديث والأدعية',
-    'جولة قصيرة تعرّفك بمواضع الأشياء عند أول فتح للتطبيق',  # NEW
+    'جولة قصيرة تعرّفك بمواضع الأشياء عند أول فتح للتطبيق',
     ('العربية والإنجليزية، لغة واحدة في كل مرة. كُتبت العربية بمساعدة نماذج ذكاء اصطناعي وراجعها اثنان منها، ولم يراجعها بعدُ متحدث أصلي. فإن وجدت خطأً فنرجو أن ', 'تخبرنا')],
   'closing': 'مجاني. بلا إعلانات. بلا حساب.',
   'links': ['سياسة الخصوصية', 'شروط الاستخدام', 'تواصل', 'قاعدة بيانات المساجد'],
-  'colophon': 'الخطوط: Amiri وInter وNoto Naskh Arabic.',  # NEW
+  'colophon': 'الخطوط: Amiri وInter وNoto Naskh Arabic.',
   'copy': '© 2026 Valeed Labs · SalahNow',
-  'tm': 'Google Play وشعار Google Play علامتان تجاريتان لشركة Google LLC.',  # NEW
+  'tm': 'Google Play وشعار Google Play علامتان تجاريتان لشركة Google LLC.',
   'captions': ['الآن. المظهر الفاتح.', 'البيانات والخصوصية، في الإعدادات. المظهر الفاتح.',
                'القرآن، عند سورة الفاتحة. المظهر الداكن.', 'القبلة. المظهر الداكن.',
-               'صفحة من درس. المظهر الفاتح.', 'المتابعة. المظهر الفاتح.'],  # NEW
-  'alts': [  # NEW
+               'صفحة من درس. المظهر الفاتح.', 'المتابعة. المظهر الفاتح.'],
+  'alts': [
     'شاشة «الآن»: ترويسة خضراء فيها الصلاة القادمة والوقت الباقي، ثم أوقات صلاة اليوم في قائمة، ومع كل صلاة دائرة لتسجيلها.',
     'صفحة «البيانات والخصوصية» في الإعدادات، وفيها العنوانان «لا شيء يغادر هذا الهاتف إلا إن أرسلته أنت» و«لا حساب، ولا تحليلات، ولا إعلانات».',
     'قارئ القرآن مفتوحًا على سورة الفاتحة: اسم السورة بين خطّين، ثم آياتها بالعربية، وفي آخر كل آية علامة برقمها.',
-    'شاشة «القبلة»: حلقة بوصلة وعلامة الكعبة في أعلاها وعبارة «أنت باتجاه القبلة»، ثم الاتجاه والمسافة إلى الكعبة و«البوصلة موثوقة».',
-    'صفحة من درس «قصر الصلاة في السفر»، الصفحة 1 من 10: فقرة قصيرة وتحتها اسم الكتاب الذي تستند إليه.',
-    'شاشة «المتابعة»: هذا الأسبوع صفّ من المربعات، ثم الشهر حلقات، حلقة لكل يوم، ومفتاح يبيّن «مُسجَّلة» و«غير مُسجَّلة» و«مستثناة».'],
+    'شاشة «القبلة» من جدة: حلقة بوصلة عليها علامة الكعبة وعبارة «استدر يسارًا» مع الزاوية، ثم اتجاه القبلة والمسافة إلى الكعبة.',
+    'صفحة من درس «الصلاة في السفر»، الصفحة 1 من 6: فقرة قصيرة وتحتها اسم الكتاب الذي تستند إليه، ثم ما اختلف فيه العلماء.',
+    'شاشة «المتابعة»: هذا الأسبوع صفّ من المربعات، ثم الشهر، وحلقة على كل يوم سُجّلت فيه صلوات، ومفتاح يبيّن «مُسجَّلة» و«غير مُسجَّلة» و«مستثناة».'],
   'contact': {
-    'title': 'SalahNow: تواصل', 'desc': 'تواصل بشأن SalahNow: سؤال، أو مسألة تخص الخصوصية، أو أي شيء عن التطبيق.',  # NEW
+    'title': 'SalahNow: تواصل', 'desc': 'تواصل بشأن SalahNow: سؤال، أو مسألة تخص الخصوصية، أو أي شيء عن التطبيق.',
     'h1': 'تواصل',
     'p1': 'لأي سؤال، أو مسألة تخص الخصوصية، أو أي شيء عن التطبيق، راسلنا على:',
-    'p2': 'يمكنك الإبلاغ عن مشكلة من الإعدادات، أو عن خطأ في أي نص مصدري، وتقرأ ما سيُرسل قبل أن يُرسل.',  # NEW (the mistake clause)
+    'p2': 'يمكنك الإبلاغ عن مشكلة من الإعدادات، أو عن خطأ في أي نص منقول عن مصدره، وتقرأ ما سيُرسل قبل أن يُرسل.',
     'link': 'اقرأ سياسة الخصوصية'},
-  'nf': {'title': 'SalahNow: الصفحة غير موجودة', 'h1': 'الصفحة غير موجودة', 'link': 'العودة إلى SalahNow'},  # NEW (title, link)
+  'nf': {'title': 'SalahNow: الصفحة غير موجودة', 'h1': 'الصفحة غير موجودة', 'link': 'العودة إلى SalahNow'},
   'switch_name': 'English', 'other_name': 'العربية',
  },
 }

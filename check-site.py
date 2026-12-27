@@ -12,8 +12,8 @@ ROOT = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / 'tools'))
 import site_text as ST  # noqa: E402
 
-PAGES = ['index.html', 'privacy.html', 'terms.html', 'contact.html', '404.html',
-         'ar/index.html', 'ar/privacy.html', 'ar/terms.html', 'ar/contact.html', 'ar/404.html']
+PAGES = ['index.html', 'privacy.html', 'terms.html', 'contact.html', '404.html', 'masjids.html',
+         'ar/index.html', 'ar/privacy.html', 'ar/terms.html', 'ar/contact.html', 'ar/404.html', 'ar/masjids.html']
 VOID = {'meta', 'link', 'img', 'br', 'hr', 'input', 'source', 'area', 'base', 'col', 'wbr', 'embed', 'param', 'track'}
 SITE = ST.SITE
 problems = []
@@ -245,6 +245,21 @@ for s in ST.PLATES:
     for pre in ('', 'ar/'):
         f = ROOT / f'{pre}img/{s}-720.webp'
         if f.exists() and f.stat().st_size > 90_000: print(f'note: {pre}img/{s}-720.webp is {f.stat().st_size:,} B, over the 90 KB target')
+
+# The masjid page offers the ODbL database: the file it links must exist and
+# its SHA-256 must be the one the page prints (the one inside the app).
+import hashlib
+for mp in ('masjids.html', 'ar/masjids.html'):
+    src = (ROOT / mp).read_text(encoding='utf-8')
+    links = set(re.findall(r'masjids/masjids-([0-9a-f]{12})\.db', src))
+    shas = set(re.findall(r'\b[0-9a-f]{64}\b', src))
+    if len(links) != 1 or len(shas) != 1: fail(f'{mp}: expected one database link and one SHA-256'); continue
+    db = ROOT / f'masjids/masjids-{links.pop()}.db'
+    if not db.exists(): fail(f'{mp}: {db.name} missing'); continue
+    real = hashlib.sha256(db.read_bytes()).hexdigest()
+    sha = shas.pop()
+    if real != sha or not db.name[8:20] == sha[:12]: fail(f'{mp}: SHA-256 on the page does not match {db.name}')
+    if f'{db.stat().st_size:,}' not in src: fail(f'{mp}: byte count of {db.name} not on the page')
 
 for m in problems: print('FAIL', m)
 print(f'\n{len(PAGES)} pages · {len(problems)} problems')

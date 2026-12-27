@@ -9,13 +9,13 @@ import html, pathlib, re, sys
 
 ROOT = pathlib.Path(__file__).resolve().parent
 PAIRS = [('index.html', 'ar/index.html'), ('privacy.html', 'ar/privacy.html'),
-         ('terms.html', 'ar/terms.html'), ('contact.html', 'ar/contact.html'),
+         ('terms.html', 'ar/terms.html'), ('contact.html', 'ar/contact.html'), ('masjids.html', 'ar/masjids.html'),
          ('404.html', 'ar/404.html')]
 
 # Latin that legitimately survives translation: the brand, proper nouns, the
 # package id, licence names, and addresses.
 ALLOWED = {
-    'SalahNow', 'Salah', 'Now', 'Valeed', 'Labs', 'Ummer', 'Parachikkottil',
+    'SalahNow', 'Salah', 'Now', 'Valeed', 'Labs',
     'Google', 'Play', 'Android', 'Tanzil', 'Project', 'GeoNames', 'Creative',
     'Commons', 'Attribution', 'INTERNET', 'English', 'com', 'valeedlabs',
     'salahnow', 'salahnowapp', 'gmail', 'com', 'tanzil', 'net', 'github',
@@ -26,7 +26,12 @@ ALLOWED = {
     'creativecommons', 'org', 'licenses',
     # 2027 site: the three typefaces named in the colophon, and the trademark line.
     'Amiri', 'Inter', 'Noto', 'Naskh', 'Arabic', 'LLC',
+    # The masjid database page (ODbL): the data source, the licence's short
+    # name, the file format and the &copy; entity.
+    'OpenStreetMap', 'ODbL', 'SQLite', 'Overpass', 'API', 'copy',
 }
+# The ODbL asks for these two addresses to be given with the data.
+LICENCE_LINKS = {'https://opendatacommons.org/licenses/odbl/1-0/', 'https://www.openstreetmap.org/copyright'}
 
 PLATES = ['now', 'privacy', 'quran', 'qibla', 'lesson', 'tracker']
 HONESTY = 'كُتبت العربية بمساعدة نماذج ذكاء اصطناعي وراجعها اثنان منها، ولم يراجعها بعدُ متحدث أصلي'
@@ -55,7 +60,8 @@ def check_page(name, src, problems):
     for m in re.finditer(r'url\(\s*["\']?(https?:|//)', src): problems.append(f'{name}: url() to another origin')
     for m in re.finditer(r'<a\b[^>]*\shref="([^"]+)"', src):
         h = html.unescape(m.group(1))
-        if re.match(r'(https?:)?//', h) and not (h == PLAY or h == PLAY + '&hl=ar' or h.startswith(SITE_URL)):
+        if re.match(r'(https?:)?//', h) and not (h == PLAY or h == PLAY + '&hl=ar' or h.startswith(SITE_URL)
+                                              or (name.endswith('masjids.html') and h in LICENCE_LINKS)):
             problems.append(f'{name}: link to another origin {h[:60]}')
     csp = re.search(r'<meta http-equiv="Content-Security-Policy" content="([^"]*)"', src)
     if not csp or csp.group(1) != CSP: problems.append(f'{name}: CSP meta missing or different')
@@ -145,7 +151,10 @@ def main():
 
         # English prose left in an Arabic page.
         words = re.compile(r'\b[A-Za-z][A-Za-z\'’]{2,}\b')
-        for node in text_nodes(ar_src):
+        # File paths, the query and addresses are code, not prose.
+        prose = re.sub(r'<(code|pre)\b.*?</\1>', ' ', ar_src, flags=re.S)
+        prose = re.sub(r'https?://\S+', ' ', prose)
+        for node in text_nodes(prose):
             stray = [w for w in words.findall(node) if w not in ALLOWED]
             if len(stray) >= 3:
                 problems.append(

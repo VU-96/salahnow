@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SalahNow &mdash; The masjid database</title>
-<meta name="description" content="The masjid database inside SalahNow, made from OpenStreetMap and offered here under the Open Database Licence (ODbL) 1.0, with its SHA-256 and how it was built.">
+<meta name="description" content="The masjid database inside SalahNow, made from OpenStreetMap and offered here under the Open Database License (ODbL) 1.0, with its SHA-256 and how it was built.">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#F2F2F7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0B1626" media="(prefers-color-scheme: dark)">
@@ -32,7 +32,7 @@
 </header>
 
 <div class="callout">
-  <p><strong>The short version.</strong> One SQLite file, 296,211 rows, 14,761,984 bytes. Every row is a place of worship that OpenStreetMap contributors tagged as Muslim: its position and up to three names. It is offered under the Open Database Licence 1.0. It may be incomplete or out of date.</p>
+  <p><strong>The short version.</strong> One SQLite file, 296,211 rows, 14,761,984 bytes. Every row is a place of worship that OpenStreetMap contributors tagged as Muslim: its position and up to three names. It is offered under the Open Database License 1.0. It may be incomplete or out of date.</p>
 </div>
 
 <h2>1. The file</h2>
@@ -47,7 +47,7 @@
 
 <h2>2. Licence and credit</h2>
 
-<p>&copy; OpenStreetMap contributors. The data is from OpenStreetMap, which is made available under the Open Database Licence (ODbL) 1.0. The licence is at <a href="https://opendatacommons.org/licenses/odbl/1-0/">https://opendatacommons.org/licenses/odbl/1-0/</a>; how OpenStreetMap asks to be credited is at <a href="https://www.openstreetmap.org/copyright">https://www.openstreetmap.org/copyright</a>.</p>
+<p>&copy; OpenStreetMap contributors. The data is from OpenStreetMap, which is made available under the Open Database License (ODbL) 1.0. The licence is at <a href="https://opendatacommons.org/licenses/odbl/1-0/">https://opendatacommons.org/licenses/odbl/1-0/</a>; how OpenStreetMap asks to be credited is at <a href="https://www.openstreetmap.org/copyright">https://www.openstreetmap.org/copyright</a>.</p>
 
 <p>The file is a database derived from OpenStreetMap and SalahNow offers it under the same licence: you may copy, share and adapt it, you must credit OpenStreetMap contributors, and a database you make from it and share must be offered under the ODbL too.</p>
 
@@ -61,7 +61,7 @@ out center tags qt;</code></p>
 
 <p>For each object the tool keeps its position (the point itself, or the centre Overpass gives for an area) and the tags <code>name</code>, <code>name:ar</code> and <code>name:en</code>. It keeps nothing else: no address, telephone number, website, opening hours or contributor data.</p>
 
-<p>It drops: objects seen twice because they lie on the edge of two tiles (6); exact duplicates, which are the same position to 1/100,000 of a degree with the same names (573); and 44 objects that are plainly not a masjid although tagged as one, because a name or a tag names a church, a temple or another religion's place (22 by a church name, 14 by a temple name, 8 by a Christian <code>denomination</code> tag). A place with an Islamic word in any of its names is never dropped. Every dropped row is listed in the source, in <code>docs/audit/masjids-excluded.tsv</code>. Of the 296,834 objects fetched, 296,211 remain. No Islamic denomination is filtered.</p>
+<p>It drops: objects seen twice because they lie on the edge of two tiles (6); exact duplicates, which are the same position to 1/100,000 of a degree with the same names (573); and 44 objects that are plainly not a masjid although tagged as one, because a name or a tag names a church, a temple or another religion's place (22 by a church name, 14 by a temple name, 8 by a Christian <code>denomination</code> tag). A place with an Islamic word in any of its names is never dropped. Each of those 44 is listed in the source, in <code>docs/audit/masjids-excluded.tsv</code>. The source is not public; write to us and we will send these files. Of the 296,834 objects fetched, 296,211 remain. No Islamic denomination is filtered.</p>
 
 <p>Names that are the same as the English name are stored once, and the file is built so that the same input always gives the same bytes. The provenance record, with the SHA-256 above, the time of each tile's OpenStreetMap data and these counts, is <code>assets/data/masjids.provenance.json</code>.</p>
 
@@ -83,8 +83,8 @@ out center tags qt;</code></p>
   <ul role="list">
     <li><a href="privacy.html">Privacy Policy</a></li>
     <li><a href="terms.html">Terms of Use</a></li>
-    <li><a href="masjids.html" aria-current="page">Masjid database</a></li>
     <li><a href="contact.html">Contact</a></li>
+    <li><a href="masjids.html" aria-current="page">Masjid database</a></li>
   </ul>
   <div class="rule" aria-hidden="true"></div>
   <p>Set in Amiri, Inter and Noto Naskh Arabic.</p>
