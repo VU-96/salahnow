@@ -38,7 +38,7 @@ def paths(lang, kind):
     return ('', '', '') if lang == 'en' else ('../', '', '')
 
 
-def head(lang, kind, title, desc, canon=None):
+def head(lang, kind, title, desc, canon=None, theme=('#F2F2F7', '#0B1626')):
     a = paths(lang, kind)[0]
     ar = lang == 'ar'
     h = [f'<!DOCTYPE html>\n<html lang="{lang}"{" dir=\"rtl\"" if ar else ""}>\n<head>',
@@ -47,8 +47,8 @@ def head(lang, kind, title, desc, canon=None):
          f'<title>{esc(title)}</title>',
          f'<meta name="description" content="{qesc(desc)}">',
          '<meta name="color-scheme" content="light dark">',
-         '<meta name="theme-color" content="#F2F2F7" media="(prefers-color-scheme: light)">',
-         '<meta name="theme-color" content="#0B1626" media="(prefers-color-scheme: dark)">',
+         f'<meta name="theme-color" content="{theme[0]}" media="(prefers-color-scheme: light)">',
+         f'<meta name="theme-color" content="{theme[1]}" media="(prefers-color-scheme: dark)">',
          f'<meta http-equiv="Content-Security-Policy" content="{ST.CSP}">']
     if kind == '404': h.append('<meta name="robots" content="noindex">')
     h += [f'<link rel="icon" type="image/png" sizes="512x512" href="{a}logo.png">',
@@ -121,12 +121,26 @@ def badge_link(lang, size_attr=True):
 def plate(lang, i, first=False):
     t = ST.T[lang]; stem = ST.PLATES[i]
     w, h = webp_size(ROOT / ('ar/' if lang == 'ar' else '') / f'img/{stem}-720.webp')
-    px = '320px' if first else '280px'
-    sizes = f'(min-width:900px) {px}, min(100vw - 40px, {px})'
+    if first: sizes = '(min-width:900px) 320px, min(100vw - 40px, 280px)'
+    else: sizes = '(min-width:900px) 240px, min(100vw - 80px, 280px)'
     load = 'loading="eager" fetchpriority="high"' if first else 'loading="lazy" decoding="async"'
-    return (f'<figure class="plate">\n  <img src="img/{stem}-720.webp" srcset="img/{stem}-480.webp 480w, '
-            f'img/{stem}-720.webp 720w, img/{stem}-960.webp 960w"\n       sizes="{sizes}" width="{w}" '
-            f'height="{h}" alt="{qesc(t["alts"][i])}" {load}>\n  <figcaption>{esc(t["captions"][i])}</figcaption>\n</figure>')
+    return (f'<figure class="plate">\n  <span class="phone"><img src="img/{stem}-720.webp" srcset="img/{stem}-480.webp 480w, '
+            f'img/{stem}-720.webp 720w, img/{stem}-960.webp 960w"\n        sizes="{sizes}" width="{w}" '
+            f'height="{h}" alt="{qesc(t["alts"][i])}" {load}></span>\n  <figcaption>{esc(t["captions"][i])}</figcaption>\n</figure>')
+
+
+def now_header(lang):
+    """The home page's header: the app's Now header (blueprint 3.2)."""
+    t = ST.T[lang]; a = paths(lang, 'home')[0]
+    other = ('../' if lang == 'ar' else 'ar/') + 'index.html'
+    ol = 'en' if lang == 'ar' else 'ar'
+    oname = 'English' if lang == 'ar' else 'العربية'
+    return (f'<a class="skip" href="#main">{esc(t["skip"])}</a>\n<header class="now brand end-fajr">\n'
+            f'  <div class="now-bar">\n    <img class="mark" src="{a}logo.webp" width="512" height="512" alt="">\n'
+            f'    <a class="pill" href="{other}" lang="{ol}" hreflang="{ol}">{oname}</a>\n  </div>\n'
+            f'  <div class="now-body">\n    <div class="now-text">\n      <h1>{ST.NAME}</h1>\n'
+            f'      <p class="lede">{esc(t["lede"])}</p>\n      <p class="support">{esc(t["support"])}</p>\n'
+            f'      {badge_link(lang)}\n    </div>\n    {plate(lang, 0, True)}\n  </div>\n</header>')
 
 
 def rows(items, cls='rows'):
@@ -161,7 +175,7 @@ def home(lang):
     pre = 'ar/' if ar else ''
     canon = f'{ST.SITE}/{pre}'
     card = f'{ST.SITE}/{pre}share-card.jpg'
-    h = head(lang, 'home', t['title'], t['desc'], canon)
+    h = head(lang, 'home', t['title'], t['desc'], canon, theme=('#0F5C4A', '#13283F'))
     h += [f'<link rel="alternate" hreflang="en" href="{ST.SITE}/">',
           f'<link rel="alternate" hreflang="ar" href="{ST.SITE}/ar/">',
           f'<link rel="alternate" hreflang="x-default" href="{ST.SITE}/">',
@@ -191,11 +205,7 @@ def home(lang):
         toc.append(f'  <li><a href="#{cid}"><span class="name">{esc(t["toc"][ti])}</span>'
                    f'<span class="leader" aria-hidden="true"></span><span class="n" aria-hidden="true">{ti + 1}</span></a></li>')
     toc += ['</ol>', '</nav>']
-    body = [masthead(lang, 'home', 'index.html'), '<main id="main">',
-            '<section class="title-page">', '<div class="chapter-body">', '<div class="text">',
-            f'<h1>{ST.NAME}</h1>', f'<p class="lede">{esc(t["lede"])}</p>',
-            f'<p class="support">{esc(t["support"])}</p>', badge_link(lang), '</div>', plate(lang, 0, True),
-            '</div>', '</section>', '\n'.join(toc)]
+    body = [now_header(lang), '<main id="main">', '\n'.join(toc)]
     body += [chapter(lang, *c) for c in ST.CHAPTERS]
     body += ['<section class="closing">', '<div class="closing-inner">', f'<p>{esc(t["closing"])}</p>',
              badge_link(lang), '</div>', '</section>', '</main>', colophon(lang, 'home', 'index.html', True)]

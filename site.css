@@ -61,14 +61,41 @@ a{color:var(--accent);text-decoration:underline;text-decoration-thickness:1px;te
 .masthead .switch{font:600 .9375rem/1.7 var(--ui);min-height:44px;display:inline-flex;align-items:center;}
 html[lang="en"] a[lang="ar"]{font-family:system-ui,sans-serif;}
 
+/* The brand surface: header, picture band, closing card */
+.brand{color:var(--on-brand);background-color:var(--brand);
+  background-image:var(--lattice),linear-gradient(to bottom right,var(--brand),var(--end,var(--brand)));}
+[dir="rtl"] .brand{background-image:var(--lattice),linear-gradient(to bottom left,var(--brand),var(--end,var(--brand)));}
+.brand :focus-visible{outline-color:var(--on-brand);}
+.end-fajr{--end:var(--end-fajr);}.end-asr{--end:var(--end-asr);}
+.end-maghrib{--end:var(--end-maghrib);}.end-isha{--end:var(--end-isha);}
+
+/* Now header */
+.now{border-end-start-radius:32px;border-end-end-radius:32px;overflow:hidden;padding-inline:var(--m);}
+.now-bar{display:flex;align-items:center;justify-content:space-between;min-height:64px;}
+.now .mark{display:block;width:40px;height:40px;border-radius:8px;border:3px solid var(--on-brand-soft);box-sizing:content-box;}
+.pill{display:inline-flex;align-items:center;min-height:44px;padding-inline:18px;border-radius:999px;
+  background:var(--brand-track);color:var(--on-brand);font:600 .9375rem/1.2 var(--ui);text-decoration:none;}
+.pill:hover{text-decoration:underline;}
+.now-body{display:grid;grid-template-columns:minmax(0,1fr);gap:28px;}
+.now h1{font:400 clamp(3rem,2.2rem + 4vw,4.25rem)/1 var(--display);margin-block-start:20px;}
+.now .lede{font:400 1.5rem/1.35 var(--display);color:var(--gold-on-brand);margin:12px 0 0;}
+.now .support{font:400 1.0625rem/1.5 var(--ui);color:var(--on-brand-soft);margin:12px 0 0;max-width:26rem;}
+.badge{display:inline-block;line-height:0;padding:15px;margin:13px 0 0;margin-inline-start:-15px;}
+.badge img{display:block;height:60px;width:auto;}
+
+/* A plate: caption above, centred; the phone stands on an edge and runs off it */
+.plate{margin:0 auto;display:flex;flex-direction:column;align-items:center;width:min(100%,17.5rem);}
+.plate figcaption{order:-1;font:400 .875rem/1.4 var(--ui);color:var(--on-brand-muted);margin-block-end:12px;text-align:center;}
+.phone{display:block;width:100%;border:6px solid var(--bezel);border-block-end:0;border-radius:30px 30px 0 0;overflow:hidden;background:var(--bezel);}
+.phone img{display:block;width:100%;height:auto;border-radius:24px 24px 0 0;}
+.now .phone{max-height:26rem;}
+
 /* Opener: rule, eight-point star, rule */
 .opener{display:flex;align-items:center;gap:12px;margin-block-end:28px;}
 .opener::before,.opener::after{content:"";flex:1;height:1px;background:var(--rule);}
 .opener svg{fill:none;stroke:var(--gold-text);stroke-width:1;flex:none;}
 
 /* Type roles */
-.title-page{margin-block-start:44px;}
-.title-page h1{font:400 clamp(3rem,2rem + 5vw,5rem)/1.05 var(--display);}
 .lede{font:400 1.5rem/1.4 var(--display);margin:20px 0 0;}
 .support{font:400 1.25rem/1.7 var(--display);color:var(--muted);margin:12px 0 13px;}
 h2{font:400 2rem/1.15 var(--display);}
@@ -81,12 +108,6 @@ small,.small{font:400 .875rem/1.45 var(--ui);color:var(--muted);}
 /* Grid */
 .chapter-body{display:grid;grid-template-columns:minmax(0,1fr);gap:28px 44px;align-items:start;}
 .text>:first-child{margin-block-start:0;}
-.plate{margin:0;width:min(100%,20rem);}
-.plate img{display:block;width:100%;height:auto;border:1px solid var(--outline);border-radius:4px;}
-.plate figcaption{margin-block-start:12px;padding-block-start:12px;position:relative;color:var(--muted);font:400 .875rem/1.45 var(--ui);}
-.plate figcaption::before{content:"";position:absolute;inset-block-start:0;inset-inline-start:0;width:28px;height:1px;background:var(--outline);}
-.badge{display:inline-block;line-height:0;padding:15px;margin-inline-start:-15px;}
-.badge img{display:block;height:60px;width:auto;}
 
 /* Contents */
 .contents{margin-block-start:64px;}
@@ -154,6 +175,8 @@ small,.small{font:400 .875rem/1.45 var(--ui);color:var(--muted);}
 
 /* Arabic: no tracking is ever set; taller lines, shorter measure */
 html[lang="ar"] .lede{line-height:1.7;}
+html[lang="ar"] .now .support{font:400 1.125rem/1.8 "Noto Naskh Arabic",var(--ui);}
+html[lang="ar"] .pill,html[lang="ar"] .plate figcaption{font-size:.9375rem;line-height:1.7;}
 html[lang="ar"] .support{font:400 1.1875rem/1.9 "Noto Naskh Arabic",var(--ui);}
 html[lang="ar"] h2{line-height:1.4;}
 /* :where() keeps this as weak as plain p, so .lede, .closing p, .colophon p win */
@@ -168,6 +191,7 @@ html[lang="ar"] .legal .lede{font:400 1.25rem/1.9 var(--display);}
 html[lang="ar"] small,html[lang="ar"] .plate figcaption,html[lang="ar"] .colophon,html[lang="ar"] .legal .note,html[lang="ar"] .legal .updated{font-size:.9375rem;line-height:1.7;}
 
 @media (min-width:600px){
+  .now .lede{font-size:1.75rem;}
   .lede{font-size:1.75rem;}
   h2{font-size:2.375rem;}
   p{font-size:1.3125rem;}
@@ -177,12 +201,14 @@ html[lang="ar"] small,html[lang="ar"] .plate figcaption,html[lang="ar"] .colopho
   html[lang="ar"] .closing p{font-size:2.5rem;}
 }
 @media (min-width:900px){
-  .title-page{margin-block-start:64px;}
+  .now{max-width:66rem;margin:20px auto 0;border-radius:32px;}
+  .now-body{grid-template-columns:minmax(0,1fr) 20rem;align-items:end;gap:44px;}
+  .now-text{align-self:center;padding-block-end:44px;}
+  .now .plate{width:20rem;}
+  .now .phone{max-height:34rem;}
   .contents,.chapter{margin-block-start:88px;}
   .closing{padding-block:88px 88px;}
   .chapter-body{grid-template-columns:minmax(0,35rem) 17.5rem;justify-content:space-between;}
-  .title-page .chapter-body{grid-template-columns:minmax(0,35rem) 20rem;}
-  .chapter-body .plate{width:auto;}
   .two-col .rows{max-width:none;columns:2;column-gap:44px;}
 }
 
