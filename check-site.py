@@ -295,7 +295,7 @@ for lang, name, pre in (('en', 'index.html', ''), ('ar', 'ar/index.html', 'ar/')
     if name not in parsed: continue
     fonts = ['amiri-latin', 'inter-latin'] if lang == 'en' else ['amiri-arabic', 'naskh-arabic', 'inter-latin']
     badge = f'{pre}img/google-play-badge-{lang}.svg'
-    first = sz(name) + sz('site.css') + sum(sz(f'fonts/{f}.woff2') for f in fonts) + sz(badge) + sz(f'{pre}img/now-720.webp')
+    first = sz(name) + sz('site.css') + sum(sz(f'fonts/{f}.woff2') for f in fonts) + sz(badge) + sz(f'{pre}img/now-720.webp') + sz('logo.webp')
     allb = sz(name) + sz('site.css') + sum(sz(f'fonts/{f}.woff2') for f in fonts + ['amiri-latin']
                                            if not (f == 'amiri-latin' and f in fonts)) + sz(badge) \
         + sum(sz(f'{pre}img/{s}-720.webp') for s in ST.PLATES)
