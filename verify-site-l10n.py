@@ -85,6 +85,12 @@ def check_css(problems):
     t = css.read_text(encoding='utf-8')
     if 'letter-spacing' in t: problems.append('site.css: letter-spacing')
     if 'text-transform' in t: problems.append('site.css: text-transform')
+    for prop in ('margin-left:', 'margin-right:', 'padding-left:', 'padding-right:', 'border-left:',
+                 'border-right:', 'text-align:left', 'text-align:right', 'float:'):
+        if prop in t.replace(' ', ''): problems.append(f'site.css: physical direction "{prop}"')
+    if 'tobottomright' in t.replace(' ', ''):
+        if not re.search(r'\[dir="rtl"\][^{}]*\{[^}]*to bottom left', t):
+            problems.append('site.css: "to bottom right" gradient without a [dir="rtl"] "to bottom left" rule')
     stripped = re.sub(r'url\("data:[^)]*\)', '', t)
     # token blocks are the two :root declarations
     stripped = re.sub(r':root\{[^}]*\}', '', stripped)

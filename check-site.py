@@ -216,6 +216,52 @@ for lang, name, key in (('en', 'contact.html', 'contact'), ('ar', 'ar/contact.ht
         if s not in text: fail(f'{name}: missing text "{s[:50]}"')
     if key == 'contact' and ST.EMAIL not in text: fail(f'{name}: email missing')
 
+# Design guards (WEBSITE-APPLIKE-BLUEPRINT sections 2 and 8): the colour tokens
+# are the app's, no warm cream survives, and the CSP stays true on every page.
+TOKENS = {  # variable: (light, dark); dark None = same as light
+    '--ground': ('#F2F2F7', '#0B1626'), '--surface': ('#FFFFFF', '#15263C'), '--well': ('#E5E5EB', '#1D3048'),
+    '--tint': ('#DDF0E8', '#1D3A4A'), '--hairline': ('#E4E5EC', '#22354E'), '--rule': ('#C7CAD4', '#22354E'),
+    '--text': ('#141C1A', '#ECEFF4'), '--muted': ('#55615E', '#A9B3C1'), '--accent': ('#0F5C4A', '#8FD3B6'),
+    '--done': ('#0F5C4A', '#8FD3B6'), '--on-done': ('#FFFFFF', '#0B1626'), '--gold-text': ('#8A6200', '#E3C27A'),
+    '--outline': ('#7B858A', '#74849A'), '--brand': ('#0F5C4A', '#13283F'), '--brand-track': ('#276C5C', '#2B3E52'),
+    '--on-brand': ('#FFFFFF', None), '--on-brand-soft': ('#EDF3F0', None), '--on-brand-muted': ('#DCE6E1', None),
+    '--gold-on-brand': ('#E3C27A', None), '--end-fajr': ('#0F4C5C', '#142F4A'), '--end-asr': ('#1E5A3E', '#1A2F3C'),
+    '--end-maghrib': ('#1F4860', '#2A2A3C'), '--end-isha': ('#0E3B47', '#101F36'), '--bezel': ('#1B1D1C', '#060B14'),
+}
+BANNED_HEX = ['#1B1B18', '#5E5A50', '#CFC8B6', '#86837A', '#86661A', '#F3EEDF', '#EFEBE1']
+
+
+def decls(block):
+    return dict((k.strip(), v.strip()) for k, v in re.findall(r'(--[\w-]+)\s*:\s*([^;]+);', block + ';'))
+
+
+light_m = re.search(r':root\{([^}]*)\}', css)
+dark_m = re.search(r'@media \(prefers-color-scheme:dark\)\{\s*:root\{([^}]*)\}', css)
+if not light_m or not dark_m:
+    fail('site.css: light or dark :root block missing')
+else:
+    ld, dd = decls(light_m.group(1)), decls(dark_m.group(1))
+    if '--lattice' not in ld: fail('site.css: --lattice missing from :root')
+    for var, (lt, dk) in TOKENS.items():
+        if ld.get(var, '').upper() != lt: fail(f'site.css: {var} light is {ld.get(var)!r}, app token is {lt}')
+        want = dk or lt
+        got = dd.get(var, ld.get(var, '')) if dk is None else dd.get(var, '')
+        if got.upper() != want: fail(f'site.css: {var} dark is {got!r}, app token is {want}')
+    outside = css.replace(light_m.group(0), '', 1).replace(dark_m.group(0), '', 1)
+    outside = re.sub(r'url\("data:[^)]*\)', '', outside)
+    stray = re.findall(r'#[0-9a-fA-F]{3,8}\b', outside)
+    if stray: fail(f'site.css: hex colour outside the token blocks: {stray[:4]}')
+for n, src in [('site.css', css)] + [(n, v[1]) for n, v in parsed.items()]:
+    for hx in BANNED_HEX:
+        if hx.lower() in src.lower(): fail(f'{n}: banned cream colour {hx}')
+for n, (p, src) in parsed.items():
+    if re.search(r'\sstyle\s*=', src): fail(f'{n}: style attribute breaks the CSP')
+    if re.search(r'<style\b', src): fail(f'{n}: <style> element breaks the CSP')
+    for m in re.finditer(r'<script\b([^>]*)>', src):
+        if 'type="application/ld+json"' not in m.group(1): fail(f'{n}: <script> that is not JSON-LD')
+    csp = [m.get('content') for m in p.meta if m.get('http-equiv') == 'Content-Security-Policy']
+    if csp != [ST.CSP]: fail(f'{n}: CSP meta differs from site_text.CSP')
+
 # Budgets
 sizes = {}
 

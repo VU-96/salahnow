@@ -16,16 +16,22 @@
   unicode-range:U+0600-06FF,U+0750-077F,U+200C-200F,U+FB50-FDFF,U+FE70-FEFF;}
 
 :root{
-  --ground:#F2F2F7;--text:#1B1B18;--muted:#5E5A50;--link:#0F5C4A;--gold:#86661A;
-  --rule:#CFC8B6;--outline:#86837A;--brand:#0F5C4A;--on-brand:#FFFFFF;--on-brand-soft:#F3EEDF;
+  --ground:#F2F2F7;--surface:#FFFFFF;--well:#E5E5EB;--tint:#DDF0E8;--hairline:#E4E5EC;--rule:#C7CAD4;
+  --text:#141C1A;--muted:#55615E;--accent:#0F5C4A;--done:#0F5C4A;--on-done:#FFFFFF;--gold-text:#8A6200;
+  --outline:#7B858A;--brand:#0F5C4A;--brand-track:#276C5C;--on-brand:#FFFFFF;--on-brand-soft:#EDF3F0;
+  --on-brand-muted:#DCE6E1;--gold-on-brand:#E3C27A;
+  --end-fajr:#0F4C5C;--end-asr:#1E5A3E;--end-maghrib:#1F4860;--end-isha:#0E3B47;--bezel:#1B1D1C;
+  --lattice:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44'%3E%3Cpath d='M22 4L26.5 17.5L40 22L26.5 26.5L22 40L17.5 26.5L4 22L17.5 17.5Z' fill='none' stroke='%23fff' stroke-opacity='.1'/%3E%3C/svg%3E");
   --display:"Amiri",Georgia,"Times New Roman",serif;
   --ui:"Inter","Noto Naskh Arabic",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   --m:20px;
 }
 @media (prefers-color-scheme:dark){
   :root{
-    --ground:#0B1626;--text:#EFEBE1;--muted:#A9B3C1;--link:#8FD3B6;--gold:#E3C27A;
-    --rule:#22354E;--outline:#74849A;--brand:#13283F;--on-brand:#FFFFFF;--on-brand-soft:#F3EEDF;
+    --ground:#0B1626;--surface:#15263C;--well:#1D3048;--tint:#1D3A4A;--hairline:#22354E;--rule:#22354E;
+    --text:#ECEFF4;--muted:#A9B3C1;--accent:#8FD3B6;--done:#8FD3B6;--on-done:#0B1626;--gold-text:#E3C27A;
+    --outline:#74849A;--brand:#13283F;--brand-track:#2B3E52;
+    --end-fajr:#142F4A;--end-asr:#1A2F3C;--end-maghrib:#2A2A3C;--end-isha:#101F36;--bezel:#060B14;
   }
 }
 @media (prefers-contrast:more){:root{--rule:var(--outline);}}
@@ -39,11 +45,11 @@ h1,h2{text-wrap:balance;font-weight:400;margin:0;}
 p,li{text-wrap:pretty;}
 img{max-width:100%;}
 
-a{color:var(--link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em;}
-:focus-visible{outline:2px solid var(--link);outline-offset:3px;border-radius:2px;}
+a{color:var(--accent);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em;}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px;}
 
 .skip{position:absolute;inset-inline-start:-9999px;inset-block-start:8px;z-index:10;
-  background:var(--ground);color:var(--link);padding:12px 20px;outline:2px solid var(--link);}
+  background:var(--ground);color:var(--accent);padding:12px 20px;outline:2px solid var(--accent);}
 .skip:focus{inset-inline-start:var(--m);}
 
 /* Page frame */
@@ -58,7 +64,7 @@ html[lang="en"] a[lang="ar"]{font-family:system-ui,sans-serif;}
 /* Opener: rule, eight-point star, rule */
 .opener{display:flex;align-items:center;gap:12px;margin-block-end:28px;}
 .opener::before,.opener::after{content:"";flex:1;height:1px;background:var(--rule);}
-.opener svg{fill:none;stroke:var(--gold);stroke-width:1;flex:none;}
+.opener svg{fill:none;stroke:var(--gold-text);stroke-width:1;flex:none;}
 
 /* Type roles */
 .title-page{margin-block-start:44px;}
@@ -101,7 +107,7 @@ small,.small{font:400 .875rem/1.45 var(--ui);color:var(--muted);}
 
 /* Closing band */
 .closing{margin-block-start:88px;padding-block:64px;background-color:var(--brand);color:var(--on-brand);
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44'%3E%3Cpath d='M22 4L26.5 17.5L40 22L26.5 26.5L22 40L17.5 26.5L4 22L17.5 17.5Z' fill='none' stroke='%23fff' stroke-opacity='.1'/%3E%3C/svg%3E");}
+  background-image:var(--lattice);}
 .closing p{font:400 2rem/1.2 var(--display);color:var(--on-brand);margin:0 0 13px;}
 .closing :focus-visible{outline-color:var(--on-brand);}
 
@@ -181,7 +187,7 @@ html[lang="ar"] small,html[lang="ar"] .plate figcaption,html[lang="ar"] .colopho
 }
 
 @media print{
-  :root{--ground:Canvas;--text:CanvasText;--muted:CanvasText;--link:CanvasText;--brand:Canvas;--on-brand:CanvasText;}
+  :root{--ground:Canvas;--text:CanvasText;--muted:CanvasText;--accent:CanvasText;--brand:Canvas;--on-brand:CanvasText;}
   .closing{background-image:none;}
   .badge,.plate{display:none;}
 }
