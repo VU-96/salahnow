@@ -2,8 +2,8 @@
 
 Source of truth for tools/build-pages.py (which writes the pages) and for
 check-site.py (which fails when a page no longer says it). English is the
-Google Play listing (docs/store/LISTING-2027-EN.md in the app repo), Arabic is
-LISTING-2027-AR.md word for word, except where marked NEW: those Arabic strings
+approved 2.7.0 Google Play listing (docs/store/listings/en-US.json in the app repo), Arabic is
+listings/ar.json, reusing its wording, except where marked NEW: those Arabic strings
 were drafted by an AI model and are awaiting the two-model review. The Arabic
 as a whole has no native-speaker review.
 
@@ -39,7 +39,7 @@ T = {
     'p2': 'Your record, location and settings leave your phone only when you choose to send them:',
     'rows': ['a backup file you save', 'a problem report you send', 'something you share',
              "Android's phone-to-phone transfer when you set up a new phone"],
-    'p3': 'No analytics, no tracking and no in-app purchases. You can report a problem from Settings, and you read what is sent before it goes.',
+    'p3': 'No analytics, no tracking and no in-app purchases. You can report a problem from Settings, or a mistake in any source text, and you read what is sent before it goes.',
     'link': 'Read the Privacy Policy',
   },
   'prayer': [
@@ -54,23 +54,30 @@ T = {
     'The complete Arabic text, 114 surahs and 6,236 verses, from the Tanzil Project, with an English translation published on QuranEnc.com',
     'Go to any surah, juz or page; search by name, by number such as 2:255, or in Arabic',
     'Your place is kept for you, and you can set a plan to finish the Quran by a date you choose',
-    'Juz Amma, for memorising'],
-  'qibla': ['A compass that points only when the reading can be trusted', 'Corrected for magnetic declination'],
+    'In the English interface, the English meaning sits under each verse',
+    'Memorise any surah, the whole of it or a part you choose: its verses stay hidden until you tap them, and a long surah can be practised by page or by verses'],
+  'qibla': ['A compass that points only when the reading can be trusted', 'Corrected for magnetic declination', 'Masjids near your location, from OpenStreetMap, saved inside the app so the list works offline. It may be incomplete or out of date'],
   'learn': [
-    'Short lessons on prayer, wudu, ghusl, tayammum and travel prayer, following the Hanbali school and naming the books they rest on',
+    'Short lessons on the pillars of Islam and the six pillars of faith, wudu and purification, prayer, fasting and Ramadan, zakat, Hajj and Umrah, the Islamic year and the two Eids, and becoming Muslim',
+    'The words of the prayer in Arabic, with how to say them and their meaning',
+    'What scholars agree on, and where the four schools differ. SalahNow takes no side, and each lesson names the books it rests on',
+    'Report a mistake in any source text, and you read what is sent before it goes',
     'Duas and adhkar for the moments of the day, each showing its source',
     'A tasbih counter, with the words said after prayer',
     'A calendar, Ramadan times for suhoor and iftar, and a Friday reminder'],
   'record': [
     'Mark a prayer when you pray it. No scores and no pressure',
+    'A prayer you missed can still be made up, and marked as prayed later',
+    'Choose one small habit to keep beside a prayer on Tracker. It is extra, and never counted as missed',
     'Leave out days for menstruation, illness or any other reason; they never count against you',
     'A month at a glance, and a backup file that you keep'],
   'reading': [
     'Light and dark themes',
     'A text size setting for verses, hadith and duas',
+    'A short tour of where things are when you first open the app',
     ('English and Arabic, one language at a time. The Arabic was written with the help of AI models and checked by two of them, not yet by a native speaker. If you find a mistake, please ', 'tell us')],
   'closing': 'Free. No ads. No account.',
-  'links': ['Privacy Policy', 'Terms of Use', 'Contact'],
+  'links': ['Privacy Policy', 'Terms of Use', 'Contact', 'Masjid database'],
   'colophon': 'Set in Amiri, Inter and Noto Naskh Arabic.',
   'copy': '© 2026 Valeed Labs · SalahNow',
   'tm': 'Google Play and the Google Play logo are trademarks of Google LLC.',
@@ -88,7 +95,7 @@ T = {
     'title': 'SalahNow: Contact', 'desc': 'Contact SalahNow: a question, a privacy matter, or anything about the app.',
     'h1': 'Contact',
     'p1': 'For a question, a privacy matter, or anything about the app, write to:',
-    'p2': 'You can report a problem from Settings, and you read what is sent before it goes.',
+    'p2': 'You can report a problem from Settings, or a mistake in any source text, and you read what is sent before it goes.',
     'link': 'Read the Privacy Policy'},
   'nf': {'title': 'SalahNow: page not found', 'h1': 'Page not found', 'link': 'Back to SalahNow'},
   'switch_name': 'English', 'other_name': 'العربية',
@@ -109,7 +116,7 @@ T = {
     'p2': 'لا يغادر هاتفك سجلُّك ولا موقعك ولا إعداداتك إلا حين تختار أنت ذلك:',
     'rows': ['ملف نسخة احتياطية تحفظه', 'تقرير مشكلة ترسله', 'شيء تشاركه',
              'النقل المباشر بين الهاتفين في أندرويد عند إعداد هاتف جديد'],
-    'p3': 'لا تحليلات ولا تتبّع ولا مشتريات داخل التطبيق. يمكنك الإبلاغ عن مشكلة من الإعدادات، وتقرأ ما سيُرسل قبل أن يُرسل.',
+    'p3': 'لا تحليلات ولا تتبّع ولا مشتريات داخل التطبيق. يمكنك الإبلاغ عن مشكلة من الإعدادات، أو عن خطأ في أي نص مصدري، وتقرأ ما سيُرسل قبل أن يُرسل.',  # NEW (the mistake clause)
     'link': 'اقرأ سياسة الخصوصية',  # NEW
   },
   'prayer': [
@@ -124,23 +131,30 @@ T = {
     'النص العربي كاملًا، 114 سورة و6236 آية، من مشروع تنزيل (Tanzil)، مع ترجمة إنجليزية منشورة في QuranEnc.com',
     'انتقل إلى أي سورة أو جزء أو صفحة، وابحث بالاسم أو بالرقم مثل 2:255 أو بالعربية',
     'يحفظ لك التطبيق موضعك، ويمكنك وضع خطة لختم القرآن بحلول تاريخ تختاره',
-    'جزء عمّ، للحفظ'],
-  'qibla': ['بوصلة لا تشير إلا حين تكون قراءتها موثوقة', 'مصحَّحة بحسب الانحراف المغناطيسي'],
+    'في الواجهة الإنجليزية يظهر المعنى بالإنجليزية تحت كل آية',
+    'احفظ أي سورة، كاملةً أو جزءًا تختاره منها: تبقى الآيات مخفية حتى تلمسها، ويمكن مراجعة السورة الطويلة بالصفحة أو بالآيات'],
+  'qibla': ['بوصلة لا تشير إلا حين تكون قراءتها موثوقة', 'مصحَّحة بحسب الانحراف المغناطيسي', 'مساجد قريبة من موقعك، من OpenStreetMap، محفوظة داخل التطبيق فتعمل القائمة دون اتصال بالإنترنت. قد تكون ناقصة أو قديمة'],
   'learn': [
-    'دروس قصيرة في الصلاة والوضوء والغسل والتيمم وصلاة المسافر، على المذهب الحنبلي، مع ذكر الكتب التي تستند إليها',
+    'دروس قصيرة في أركان الإسلام وأركان الإيمان الستة، والوضوء والطهارة، والصلاة، والصيام ورمضان، والزكاة، والحج والعمرة، والسنة الهجرية والعيدين، والدخول في الإسلام',  # NEW
+    'كلمات الصلاة بالعربية، مع طريقة نطقها ومعناها',  # NEW
+    'ما اتفق عليه العلماء، وما اختلفت فيه المذاهب الأربعة. ولا يرجّح SalahNow قولًا، ويذكر كل درس الكتب التي يستند إليها',
+    'أبلِغ عن خطأ في أي نص من النصوص المصدرية، وتقرأ ما سيُرسل قبل أن يُرسل',  # NEW
     'الأدعية والأذكار لأوقات اليوم، ومع كل منها مصدرها',
     'عدّاد للتسبيح، مع الأذكار التي تُقال بعد الصلاة',
     'تقويم، وأوقات السحور والإفطار في رمضان، وتذكير بيوم الجمعة'],
   'record': [
     'سجّل الصلاة حين تصلّيها. بلا درجات وبلا ضغط',
+    'الصلاة الفائتة يمكن قضاؤها وتسجيلها بأنك صلّيتها لاحقًا',  # NEW
+    'اختر عادة صغيرة واحدة إلى جانب صلاة في «المتابعة». هي إضافة، ولا تُحسب فائتة أبدًا',  # NEW
     'استثنِ أيامًا بسبب الحيض أو المرض أو أي سبب آخر؛ لا تُحسب عليك أبدًا',
     'نظرة على الشهر كله، وملف نسخة احتياطية تحتفظ به'],
   'reading': [
     'مظهر فاتح وآخر داكن',
     'إعداد لحجم الخط للآيات والأحاديث والأدعية',
+    'جولة قصيرة تعرّفك بمواضع الأشياء عند أول فتح للتطبيق',  # NEW
     ('العربية والإنجليزية، لغة واحدة في كل مرة. كُتبت العربية بمساعدة نماذج ذكاء اصطناعي وراجعها اثنان منها، ولم يراجعها بعدُ متحدث أصلي. فإن وجدت خطأً فنرجو أن ', 'تخبرنا')],
   'closing': 'مجاني. بلا إعلانات. بلا حساب.',
-  'links': ['سياسة الخصوصية', 'شروط الاستخدام', 'تواصل'],
+  'links': ['سياسة الخصوصية', 'شروط الاستخدام', 'تواصل', 'قاعدة بيانات المساجد'],
   'colophon': 'الخطوط: Amiri وInter وNoto Naskh Arabic.',  # NEW
   'copy': '© 2026 Valeed Labs · SalahNow',
   'tm': 'Google Play وشعار Google Play علامتان تجاريتان لشركة Google LLC.',  # NEW
@@ -158,7 +172,7 @@ T = {
     'title': 'SalahNow: تواصل', 'desc': 'تواصل بشأن SalahNow: سؤال، أو مسألة تخص الخصوصية، أو أي شيء عن التطبيق.',  # NEW
     'h1': 'تواصل',
     'p1': 'لأي سؤال، أو مسألة تخص الخصوصية، أو أي شيء عن التطبيق، راسلنا على:',
-    'p2': 'يمكنك الإبلاغ عن مشكلة من الإعدادات، وتقرأ ما سيُرسل قبل أن يُرسل.',
+    'p2': 'يمكنك الإبلاغ عن مشكلة من الإعدادات، أو عن خطأ في أي نص مصدري، وتقرأ ما سيُرسل قبل أن يُرسل.',  # NEW (the mistake clause)
     'link': 'اقرأ سياسة الخصوصية'},
   'nf': {'title': 'SalahNow: الصفحة غير موجودة', 'h1': 'الصفحة غير موجودة', 'link': 'العودة إلى SalahNow'},  # NEW (title, link)
   'switch_name': 'English', 'other_name': 'العربية',

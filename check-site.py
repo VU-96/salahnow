@@ -189,14 +189,14 @@ for lang, name in (('en', 'index.html'), ('ar', 'ar/index.html')):
     text = body_text(parsed[name][1])
     need = [t['lede'], t['support'], t['contents'], *t['toc'], t['privacy']['lede'], t['privacy']['p1'],
             t['privacy']['p2'], *t['privacy']['rows'], t['privacy']['p3'], t['privacy']['link'],
-            *t['prayer'], *t['quran'], *t['qibla'], *t['learn'], *t['record'], t['reading'][0], t['reading'][1],
-            flat(*t['reading'][2]).replace(' ,', ','), t['closing'], *t['links'], t['colophon'], t['copy'], t['tm'],
+            *t['prayer'], *t['quran'], *t['qibla'], *t['learn'], *t['record'], *t['reading'][:-1],
+            flat(*t['reading'][-1]).replace(' ,', ','), t['closing'], *t['links'], t['colophon'], t['copy'], t['tm'],
             *t['captions']]
     for s in need:
         s2 = re.sub(r'\s+', ' ', s)
         if s2 not in text and s2.replace('  ', ' ') not in text:
             # the T25.3 sentence is split by a link: compare without the gap
-            if flat(*t['reading'][2]) not in text and s2 not in text:
+            if flat(*t['reading'][-1]) not in text and s2 not in text:
                 fail(f'{name}: missing text "{s[:50]}"')
     pg = parsed[name][0]
     mn = {m.get('name') or m.get('property'): m.get('content') for m in pg.meta}

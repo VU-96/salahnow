@@ -11,7 +11,7 @@
 #
 # If a capture has no clean edge to cut at, stop and ask. Then check every
 # output at full size against docs/architect/WEBSITE-2027-BLUEPRINT.md 6.1
-# (Jeddah, no gated features, no notification, no English label in the Arabic).
+# (Jeddah, no zakat calculator screen, no "Hanbali", no notification, no English label in the Arabic; Masjids, Zakat and Qada may now appear as they ship in 2.7.0).
 set -eu
 : "${RAW:?set RAW to the capture folder}" "${CROP_TOP:?set CROP_TOP}" "${CROP_BOTTOM:?set CROP_BOTTOM}"
 HERE="$(cd "$(dirname "$0")/.." && pwd)"

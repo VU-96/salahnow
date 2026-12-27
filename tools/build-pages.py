@@ -88,9 +88,9 @@ def colophon(lang, kind, page, badge):
     if kind == '404':
         root = '/salahnow/'; own = root + ('ar/' if lang == 'ar' else '')
         en, ar = root + '404.html', root + 'ar/404.html'
-        links = [own + 'privacy.html', own + 'terms.html', own + 'contact.html']
+        links = [own + 'privacy.html', own + 'terms.html', own + 'contact.html', own + 'masjids.html']
     else:
-        links = ['privacy.html', 'terms.html', 'contact.html']
+        links = ['privacy.html', 'terms.html', 'contact.html', 'masjids.html']
         en = ('../' if lang == 'ar' else '') + page
         ar = ('' if lang == 'ar' else 'ar/') + page
     cur = lambda l: ' aria-current="true"' if l == lang else ''
@@ -142,8 +142,8 @@ def chapter(lang, cid, ti, key, pi):
                 rows([esc(r) for r in p['rows']]), f'<p>{esc(p["p3"])}</p>',
                 f'<p class="link-line"><a href="privacy.html">{esc(p["link"])}</a></p>']
     elif key == 'reading':
-        a, b, (pre, link) = t['reading'][0], t['reading'][1], t['reading'][2]
-        text = [rows([esc(a), esc(b), f'{esc(pre)}<a href="contact.html">{esc(link)}</a>'])]
+        *plain, (pre, link) = t['reading']
+        text = [rows([esc(x) for x in plain] + [f'{esc(pre)}<a href="contact.html">{esc(link)}</a>'])]
     else:
         text = [rows([esc(x) for x in t[key]])]
     out = [f'<section class="chapter" id="{cid}" aria-labelledby="h-{cid}">', OPENER,

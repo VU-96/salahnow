@@ -34,8 +34,8 @@ HONESTY_EN = 'The Arabic was written with the help of AI models and checked by t
 CSP = ("default-src 'none'; img-src 'self' data:; style-src 'self'; font-src 'self'; "
        "base-uri 'none'; form-action 'none'")
 PLAY = 'https://play.google.com/store/apps/details?id=com.valeedlabs.salahnow'
-BANNED = ['Masjid', 'Zakat', 'Qada', 'Names of Allah', 'daily card', 'small team', 'Profile tab',
-          'مسجد', 'مساجد', 'الزكاة', 'القضاء', 'أسماء الله']
+BANNED = ['Names of Allah', 'daily card', 'small team', 'Profile tab', 'Hanbali',
+          'أسماء الله', 'حنبلي']
 
 
 def check_page(name, src, problems):
