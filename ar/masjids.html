@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SalahNow — قاعدة بيانات المساجد</title>
+<meta name="description" content="قاعدة بيانات المساجد داخل SalahNow، مأخوذة من OpenStreetMap ومعروضة هنا برخصة قاعدة البيانات المفتوحة (ODbL) 1.0، مع بصمتها SHA-256 وطريقة بنائها.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F2F2F7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0B1626" media="(prefers-color-scheme: dark)">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<link rel="preload" href="../fonts/amiri-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/naskh-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../site.css">
+<link rel="alternate" hreflang="en" href="https://vu-96.github.io/salahnow/masjids.html">
+<link rel="alternate" hreflang="ar" href="https://vu-96.github.io/salahnow/ar/masjids.html">
+<link rel="canonical" href="https://vu-96.github.io/salahnow/ar/masjids.html">
+</head>
+<body class="legal">
+<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+<header class="masthead">
+  <a class="wordmark" href="index.html" title="الرئيسية">SalahNow</a>
+  <a class="switch" href="../masjids.html" lang="en" hreflang="en">English</a>
+</header>
+<main id="main" class="wrap">
+
+<header>
+  <p class="eyebrow">SalahNow لنظام أندرويد</p>
+  <h1>قاعدة بيانات المساجد</h1>
+  <p class="lede">قائمة المساجد داخل SalahNow قاعدة بيانات مأخوذة من OpenStreetMap. تعرض هذه الصفحة الملف نفسه لكل من يطلبه، بالرخصة نفسها، وتبيّن كيف صُنع.</p>
+  <p class="updated">بُنيت في 24 ديسمبر 2026 من بيانات OpenStreetMap بين 13 و23 ديسمبر 2026</p>
+</header>
+
+<div class="callout">
+  <p><strong>الخلاصة.</strong> ملف SQLite واحد فيه 296,211 صفًا و14,761,984 بايتًا. كل صف مكان عبادة وسمه متطوعو OpenStreetMap بأنه إسلامي: موقعه وحتى ثلاثة أسماء. وهو معروض برخصة قاعدة البيانات المفتوحة 1.0. وقد يكون ناقصًا أو قديمًا.</p>
+</div>
+
+<h2>1. الملف</h2>
+
+<p>التنزيل: <a href="../masjids/masjids-9a60567acc23.db" dir="ltr">masjids/masjids-9a60567acc23.db</a> (14,761,984 بايتًا، SQLite 3).</p>
+
+<p>بصمة SHA-256 للتحقق من أن ما نزّلته هو الملف الموجود داخل التطبيق:</p>
+
+<p><code dir="ltr">9a60567acc23763470fc51bb1b392d7c33582a19c283cbe14b4b50cf0f411ddc</code></p>
+
+<p>هذا هو الملف الذي يحمله التطبيق باسم <code dir="ltr">assets/data/masjids.db</code>. في الجدول <code dir="ltr">masjids</code> صف لكل مكان: <code dir="ltr">cell</code> (مربع شبكة بقياس 0.1 درجة) و<code dir="ltr">lat</code> و<code dir="ltr">lng</code> (أعداد صحيحة، الدرجات مضروبة في 100000) و<code dir="ltr">name</code> و<code dir="ltr">name_ar</code> و<code dir="ltr">name_en</code>. ويذكر الجدول <code dir="ltr">meta</code> الرخصة وعنوانها.</p>
+
+<h2>2. الرخصة والإسناد</h2>
+
+<p>&copy; مساهمو OpenStreetMap. البيانات من OpenStreetMap المتاحة برخصة قاعدة البيانات المفتوحة (ODbL) 1.0. نص الرخصة على العنوان <a href="https://opendatacommons.org/licenses/odbl/1-0/" dir="ltr">https://opendatacommons.org/licenses/odbl/1-0/</a>، وكيفية الإسناد إلى OpenStreetMap على <a href="https://www.openstreetmap.org/copyright" dir="ltr">https://www.openstreetmap.org/copyright</a>.</p>
+
+<p>الملف قاعدة بيانات مشتقة من OpenStreetMap، ويعرضه SalahNow بالرخصة نفسها: يحق لك نسخه ومشاركته وتعديله، ويجب أن تنسبه إلى مساهمي OpenStreetMap، وأي قاعدة بيانات تصنعها منه وتشاركها يجب أن تُعرض برخصة ODbL أيضًا.</p>
+
+<h2>3. كيف صُنع</h2>
+
+<p>أداة البناء هي <code dir="ltr">tool/build_masjids_db.py</code> في الشيفرة المصدرية لـ SalahNow. تطلب من واجهة Overpass العامة (<code dir="ltr">https://overpass-api.de/api/interpreter</code>) كل كائن موسوم <code dir="ltr">amenity=place_of_worship</code> و<code dir="ltr">religion=muslim</code>، طلبًا واحدًا في كل مرة، على 72 مربعًا قياس كل منها 30 في 30 درجة تغطي العالم كله. والاستعلام عن كل مربع هو:</p>
+
+<p><code dir="ltr">[out:json][timeout:600][bbox:{s},{w},{n},{e}];
+nwr[&quot;amenity&quot;=&quot;place_of_worship&quot;][&quot;religion&quot;=&quot;muslim&quot;];
+out center tags qt;</code></p>
+
+<p>تحتفظ الأداة من كل كائن بموقعه (النقطة نفسها، أو مركز المساحة كما تعطيه Overpass) وبالوسوم <code dir="ltr">name</code> و<code dir="ltr">name:ar</code> و<code dir="ltr">name:en</code>، ولا شيء غير ذلك: لا عنوان ولا هاتف ولا موقع إلكتروني ولا ساعات عمل ولا بيانات عن المساهمين.</p>
+
+<p>وتستبعد: الكائنات التي ظهرت مرتين لوقوعها على حد مربعين (6)؛ والمكرر تمامًا، أي الموقع نفسه بدقة جزء من 100000 من الدرجة مع الأسماء نفسها (573)؛ و44 كائنًا ليست مساجد بوضوح مع أنها موسومة بذلك، لأن اسمًا أو وسمًا يدل على كنيسة أو معبد أو مكان عبادة لدين آخر (22 باسم كنيسة، و14 باسم معبد، و8 بوسم <code dir="ltr">denomination</code> مسيحي). ولا يُستبعد أبدًا مكان في أي من أسمائه كلمة إسلامية. وكل صف مستبعد مذكور في الشيفرة المصدرية في <code dir="ltr">docs/audit/masjids-excluded.tsv</code>. من أصل 296,834 كائنًا جُلبت بقي 296,211. ولا تُرشَّح المساجد بحسب المذهب.</p>
+
+<p>الاسم الإنجليزي المطابق للاسم نفسه يُخزَّن مرة واحدة، والبناء مضبوط بحيث يعطي المدخل نفسه الملف نفسه بايتًا ببايت. وسجل المصدر، وفيه بصمة SHA-256 أعلاه ووقت بيانات OpenStreetMap لكل مربع وهذه الأعداد، هو <code dir="ltr">assets/data/masjids.provenance.json</code>.</p>
+
+<h2>4. ما ليس عليه</h2>
+
+<p>هو قائمة بأماكن رسمها متطوعو OpenStreetMap، لا سجل رسمي. بعضها ناقص، وبعضها قديم، وقليل منها قد يكون خطأً، و128,920 منها (43.5%) بلا اسم على الخريطة. وليس فيه أوقات صلاة ولا أوقات جمعة ولا مرافق. وإن كان مكان ما خطأً فسبيل تصحيحه على openstreetmap.org، وسيأخذه بناء لاحق.</p>
+
+<p>النسخة العربية من هذه الصفحة كتبها الذكاء الاصطناعي ولم يراجعها متحدث عربي أصلي.</p>
+
+<p>للأسئلة: <a href="mailto:salahnowapp@gmail.com">salahnowapp@gmail.com</a>.</p>
+
+</main>
+<footer class="colophon">
+  <div class="lang">
+    <a href="../masjids.html" lang="en" hreflang="en">English</a>
+    <span aria-hidden="true">·</span>
+    <a href="masjids.html" lang="ar" hreflang="ar" aria-current="true">العربية</a>
+  </div>
+  <ul role="list">
+    <li><a href="privacy.html">سياسة الخصوصية</a></li>
+    <li><a href="terms.html">شروط الاستخدام</a></li>
+    <li><a href="masjids.html" aria-current="page">قاعدة بيانات المساجد</a></li>
+    <li><a href="contact.html">تواصل</a></li>
+  </ul>
+  <div class="rule" aria-hidden="true"></div>
+  <p>الخطوط: Amiri وInter وNoto Naskh Arabic.</p>
+  <p><bdi>© 2026 Valeed Labs · SalahNow</bdi></p>
+</footer>
+</body>
+</html>
